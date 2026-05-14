@@ -1,0 +1,54 @@
+#ifndef STEPING_MOTOR_H
+#define STEPING_MOTOR_H
+
+#include "stm32f1xx_hal.h"
+
+/*
+ * 使能或关闭某个步进电机。
+ *
+ * id:           驱动器地址
+ * enable_state: 0 关闭使能，1 打开使能
+ * sync_flag:    0 立即生效，1 参与同步
+ */
+void motor_enable(uint16_t id, uint8_t enable_state, uint8_t sync_flag);
+
+/*
+ * 把当前电机位置清零。
+ * 常用于上电后的初始化或调试前复位。
+ */
+void motor_reset_current_position(uint16_t id);
+
+/*
+ * 直接按脉冲数控制位置，并立即执行。
+ */
+void motor_move_to_pulse(uint16_t id, uint32_t pulse_count, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode);
+
+/*
+ * 直接按脉冲数控制位置，但先不执行，等待同步触发命令。
+ */
+void motor_move_to_pulse_sync(uint16_t id, uint32_t pulse_count, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode);
+
+/*
+ * 按角度控制位置，并立即执行。
+ * 内部会自动把角度换算成脉冲数。
+ */
+void motor_rotate_fixed_angle(uint16_t id, float angle, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode);
+
+/*
+ * 按角度控制位置，但先不执行，等待同步触发命令。
+ */
+void motor_rotate_fixed_angle_sync(uint16_t id, float angle, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode);
+
+/*
+ * 速度模式控制。
+ * 只指定方向和速度，不指定最终脉冲位置。
+ */
+void motor_rotate_fixed_speed(uint16_t id, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode);
+
+/*
+ * 发送多机同步触发命令。
+ * 一般在多个 sync 位置命令都下发完成后调用。
+ */
+void motor_run_synchronous_motion(uint16_t id);
+
+#endif

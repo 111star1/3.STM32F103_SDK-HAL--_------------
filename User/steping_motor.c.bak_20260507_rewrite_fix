@@ -1,0 +1,308 @@
+/* TEST_WRITE */`r`n#include "steping_motor.h"
+
+extern UART_HandleTypeDef huart1;
+
+/*
+ * 对输入的转速做限幅。
+ *
+ * 为什么要限幅：
+ * 驱动器允许的转速不是无限大。
+ * 如果上层代码传进来的速度过高，直接原样发出去可能会导致驱动器拒绝执行，
+ * 或者现场表现异常。
+ *
+ * 当前这里把最大转速限制为 5000 RPM。
+ */
+static uint16_t LimitMotorRpm(uint16_t rpm)
+{
+    if (rpm > 5000U)
+    {
+        return 5000U;
+    }
+
+    return rpm;
+}
+
+/*
+ * 把角度换算成脉冲数。
+ *
+ * 当前默认按 16 细分、每圈 3200 脉冲计算：
+ * 360 度 -> 3200 脉冲
+ *
+ * 如果以后驱动器细分设置变了，这里的 3200 也要一起改。
+ */
+static uint32_t ConvertAngleToPulse(float angle)
+{
+    if (angle < 0.0f)
+    {
+        angle = -angle;
+    }
+
+    return (uint32_t)((angle * 3200.0f / 360.0f) + 0.5f);
+}
+
+/*
+ * 发送位置模式命令。
+ *
+ * 这是本文件最底层的一个核心函数。
+ * 其他“按角度转动”“按脉冲转动”“同步转动”这些接口，
+ * 最后都会落到这里来拼串口命令。
+ *
+ * 命令格式：
+ * [地址][0xFD][方向][速度高][速度低][加速度][脉冲 4 字节][MODE][SYNC][0x6B]
+ *
+ * 参数说明：
+ * id        : 驱动器地址
+ * pulse_count : 本次运动的脉冲数
+ * speed_rpm : 目标转速，单位 RPM
+ * accel     : 加速度档位
+ * dir       : 方向位，0 和 1 分别代表协议定义的两个方向
+ * mode      : 0 相对位置，1 绝对位置
+ * sync_flag : 0 立即执行，1 等待同步触发
+ */
+static void SendPositionCommand(uint16_t id, uint32_t pulse_count, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode, uint8_t sync_flag)
+{
+    uint16_t real_rpm;
+    uint8_t cmd[13];
+
+    real_rpm = LimitMotorRpm(speed_rpm);
+
+    cmd[0] = (uint8_t)(id & 0xFFU);
+    cmd[1] = 0xFD;
+    cmd[2] = (uint8_t)(dir & 0x01U);
+    cmd[3] = (uint8_t)((real_rpm >> 8) & 0xFFU);
+    cmd[4] = (uint8_t)(real_rpm & 0xFFU);
+    cmd[5] = accel;
+    cmd[6] = (uint8_t)((pulse_count >> 24) & 0xFFUL);
+    cmd[7] = (uint8_t)((pulse_count >> 16) & 0xFFUL);
+    cmd[8] = (uint8_t)((pulse_count >> 8) & 0xFFUL);
+    cmd[9] = (uint8_t)(pulse_count & 0xFFUL);
+    cmd[10] = (mode == 0U) ? 0x00 : 0x01;
+    cmd[11] = (sync_flag == 0U) ? 0x00 : 0x01;
+    cmd[12] = 0x6B;
+
+    HAL_UART_Transmit(&huart1, cmd, 13, 100);
+}
+
+/*
+ * 使能或关闭某个电机。
+ *
+ * enable_state:
+ * 0 = 关闭使能
+ * 1 = 打开使能
+ *
+ * sync_flag:
+ * 0 = 立即生效
+ * 1 = 参与同步
+ */
+void motor_enable(uint16_t id, uint8_t enable_state, uint8_t sync_flag)
+{
+    uint8_t cmd[6];
+
+    cmd[0] = (uint8_t)(id & 0xFFU);
+    cmd[1] = 0xF3;
+    cmd[2] = 0xAB;
+    cmd[3] = (enable_state == 0U) ? 0x00 : 0x01;
+    cmd[4] = (sync_flag == 0U) ? 0x00 : 0x01;
+    cmd[5] = 0x6B;
+
+    HAL_UART_Transmit(&huart1, cmd, 6, 100);
+}
+
+/*
+ * 把当前电机位置清零。
+ *
+ * 在相对位置模式下，这一步不是强制必须的，
+ * 但在调试阶段先清零有利于保持状态统一。
+ */
+void motor_reset_current_position(uint16_t id)
+{
+    uint8_t cmd[4];
+
+    cmd[0] = (uint8_t)(id & 0xFFU);
+    cmd[1] = 0x0A;
+    cmd[2] = 0x6D;
+    cmd[3] = 0x6B;
+
+    HAL_UART_Transmit(&huart1, cmd, 4, 100);
+}
+
+/*
+ * 按脉冲数发送位置命令，立即执行。
+ *
+ * 适合只控制单个电机，或者不需要多机同步的场景。
+ */
+void motor_move_to_pulse(uint16_t id, uint32_t pulse_count, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode)
+{
+    SendPositionCommand(id, pulse_count, speed_rpm, accel, dir, mode, 0);
+}
+
+/*
+ * 按脉冲数发送位置命令，但不立刻执行。
+ *
+ * sync_flag 被设为 1，表示驱动器收到命令后先等待。
+ * 等所有电机都收到各自命令后，再统一发送同步触发命令。
+ */
+void motor_move_to_pulse_sync(uint16_t id, uint32_t pulse_count, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode)
+{
+    SendPositionCommand(id, pulse_count, speed_rpm, accel, dir, mode, 1);
+}
+
+/*
+ * 按角度发送位置命令，立即执行。
+ *
+ * 这是给旧代码保留的兼容接口。
+ * 上层传入角度，这里先换算成脉冲数，再调用按脉冲控制函数。
+ */
+void motor_rotate_fixed_angle(uint16_t id, float angle, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode)
+{
+    motor_move_to_pulse(id, ConvertAngleToPulse(angle), speed_rpm, accel, dir, mode);
+}
+
+/*
+ * 按角度发送位置命令，等待同步触发。
+ *
+ * 同样是兼容旧代码的接口，只是最后走的是同步版本。
+ */
+void motor_rotate_fixed_angle_sync(uint16_t id, float angle, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode)
+{
+    motor_move_to_pulse_sync(id, ConvertAngleToPulse(angle), speed_rpm, accel, dir, mode);
+}
+
+/*
+ * 速度模式命令。
+ *
+ * 和位置模式不同，这里不指定脉冲数，
+ * 只指定方向、速度和加速度。
+ *
+ * 命令格式：
+ * [地址][0xF6][方向][速度高][速度低][加速度][SYNC][0x6B]
+ */
+void motor_rotate_fixed_speed(uint16_t id, uint16_t speed_rpm, uint8_t accel, uint8_t dir, uint8_t mode)
+{
+    uint16_t real_rpm;
+    uint8_t cmd[8];
+
+    (void)mode;
+    real_rpm = LimitMotorRpm(speed_rpm);
+
+    cmd[0] = (uint8_t)(id & 0xFFU);
+    cmd[1] = 0xF6;
+    cmd[2] = (uint8_t)(dir & 0x01U);
+    cmd[3] = (uint8_t)((real_rpm >> 8) & 0xFFU);
+    cmd[4] = (uint8_t)(real_rpm & 0xFFU);
+    cmd[5] = accel;
+    cmd[6] = 0x00;
+    cmd[7] = 0x6B;
+
+    HAL_UART_Transmit(&huart1, cmd, 8, 100);
+}
+
+/*
+ * 多机同步触发命令。
+ *
+ * 用法是：
+ * 1. 先给多个电机分别发送 sync_flag = 1 的位置命令
+ * 2. 最后调用这个函数，让所有等待中的电机一起开始运动
+ *
+ * 你当前现场协议使用的是：00 FF 66 6B
+ * 所以这里一般传入 id = 0。
+ */
+void motor_run_synchronous_motion(uint16_t id)
+{
+    uint8_t cmd[4];
+
+    cmd[0] = (uint8_t)(id & 0xFFU);
+    cmd[1] = 0xFF;
+    cmd[2] = 0x66;
+    cmd[3] = 0x6B;
+
+    HAL_UART_Transmit(&huart1, cmd, 4, 100);
+}
+/* Enable all wheel drivers one by one. */
+void chassis_prepare(void)
+{
+    motor_enable(CHASSIS_LEFT_FRONT_ID, 1, 0);
+    HAL_Delay(2);
+    motor_enable(CHASSIS_RIGHT_FRONT_ID, 1, 0);
+    HAL_Delay(2);
+    motor_enable(CHASSIS_LEFT_REAR_ID, 1, 0);
+    HAL_Delay(2);
+    motor_enable(CHASSIS_RIGHT_REAR_ID, 1, 0);
+    HAL_Delay(10);
+
+    motor_reset_current_position(CHASSIS_LEFT_FRONT_ID);
+    HAL_Delay(2);
+    motor_reset_current_position(CHASSIS_RIGHT_FRONT_ID);
+    HAL_Delay(2);
+    motor_reset_current_position(CHASSIS_LEFT_REAR_ID);
+    HAL_Delay(2);
+    motor_reset_current_position(CHASSIS_RIGHT_REAR_ID);
+    HAL_Delay(10);
+}
+
+/* Move the chassis forward with 4-wheel sync position mode. */
+void chassis_move_forward(uint32_t pulse_count, uint32_t finish_wait_ms)
+{
+    motor_move_to_pulse_sync(CHASSIS_LEFT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_RIGHT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_LEFT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_RIGHT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+
+    HAL_Delay(CHASSIS_SYNC_DELAY_MS);
+    motor_run_synchronous_motion(CHASSIS_SYNC_TRIGGER_ID);
+    HAL_Delay(finish_wait_ms);
+}
+
+/* Wheel debug helper used by main program mode switch. */
+void chassis_run_debug_test(uint8_t test_mode, uint32_t pulse_count, uint32_t finish_wait_ms)
+{
+    chassis_prepare();
+
+    if (test_mode == 4)
+    {
+        motor_move_to_pulse_sync(CHASSIS_LEFT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+    }
+    else if (test_mode == 5)
+    {
+        motor_move_to_pulse_sync(CHASSIS_RIGHT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+    }
+    else if (test_mode == 6)
+    {
+        motor_move_to_pulse_sync(CHASSIS_LEFT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+    }
+    else if (test_mode == 7)
+    {
+        motor_move_to_pulse_sync(CHASSIS_RIGHT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+    }
+    else if (test_mode == 8)
+    {
+        motor_move_to_pulse_sync(CHASSIS_LEFT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+        HAL_Delay(1);
+        motor_move_to_pulse_sync(CHASSIS_LEFT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+    }
+    else if (test_mode == 9)
+    {
+        motor_move_to_pulse_sync(CHASSIS_RIGHT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+        HAL_Delay(1);
+        motor_move_to_pulse_sync(CHASSIS_RIGHT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+    }
+    else if (test_mode == 10)
+    {
+        motor_move_to_pulse_sync(CHASSIS_LEFT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+        HAL_Delay(1);
+        motor_move_to_pulse_sync(CHASSIS_RIGHT_FRONT_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_FRONT_FORWARD, CHASSIS_MOVE_MODE);
+    }
+    else
+    {
+        motor_move_to_pulse_sync(CHASSIS_LEFT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_LEFT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+        HAL_Delay(1);
+        motor_move_to_pulse_sync(CHASSIS_RIGHT_REAR_ID, pulse_count, CHASSIS_MOVE_SPEED_RPM, CHASSIS_MOVE_ACCEL, CHASSIS_DIR_RIGHT_REAR_FORWARD, CHASSIS_MOVE_MODE);
+    }
+
+    HAL_Delay(CHASSIS_SYNC_DELAY_MS);
+    motor_run_synchronous_motion(CHASSIS_SYNC_TRIGGER_ID);
+    HAL_Delay(finish_wait_ms);
+}
