@@ -269,8 +269,12 @@ typedef struct
  * 63 C 区单朵花调试。
  *    只执行 1 朵花的“复位 -> 看花 -> 识别播报 -> 必要时授粉 -> 安全回复位”，
  *    不执行底盘前进，方便单独调试 C 区机械臂动作和视觉识别。
+ *
+ * 64 C 区看花位调试。
+ *    只执行“复位 -> C区看花位”，不识别、不授粉、不走底盘，
+ *    方便单独调试 C 区相机画面和机械臂看花姿态。
  */
-#define PROGRAM_MODE                    62
+#define PROGRAM_MODE                    64
 
 /* 舵机运动速度参数。 */
 #define SERVO_MOVE_SPEED                300.0f
@@ -332,7 +336,7 @@ typedef struct
 #define AREA_B_MOVE_FINISH_WAIT_MS      5000U
 #define AREA_B_TOUCH_PULSE_STEP         7000U
 #define AREA_B_TOUCH_FINISH_WAIT_MS     1000U
-#define AREA_C_FLOWER_MOVE_PULSE_STEP   4000U
+#define AREA_C_FLOWER_MOVE_PULSE_STEP   8000U
 #define AREA_C_PLANT_MOVE_PULSE_STEP    20000U
 #define AREA_C_MOVE_FINISH_WAIT_MS      3000U
 #define AREA_C_RESET_SERVO3_WAIT_MS     1500U
@@ -587,6 +591,7 @@ static void MoveArmToAreaCPullbackPose(void);
 static void MoveArmToAreaCResetPose(void);
 static void RunAreaCFixedPollination(void);
 static void RunAreaCSingleFlowerDebug(void);
+static void RunAreaCLookPoseDebug(void);
 static void RunAreaATravelTest(void);
 static void RunChassisStepDebugTest(uint8_t move_forward);
 static void RunServo2SingleTest(void);
@@ -2545,6 +2550,13 @@ static void RunAreaCSingleFlowerDebug(void)
   }
 }
 
+static void RunAreaCLookPoseDebug(void)
+{
+  arm_pose_initialized = 0U;
+  MoveArmToPose(&area_c_reset_pose, ARM_RESET_WAIT_MS);
+  MoveArmToPose(&area_c_look_pose, FLOWER_LOOK_WAIT_MS);
+}
+
 /*
  * A 区空跑测试：
  * 按正式路线移动，但不做授粉。
@@ -3159,6 +3171,12 @@ static void RunProgramByMode(void)
   if (PROGRAM_MODE == 63)
   {
     RunAreaCSingleFlowerDebug();
+    return;
+  }
+
+  if (PROGRAM_MODE == 64)
+  {
+    RunAreaCLookPoseDebug();
     return;
   }
 
