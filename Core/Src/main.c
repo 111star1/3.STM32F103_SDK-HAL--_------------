@@ -329,7 +329,7 @@ typedef struct
 #define CHASSIS_DEBUG_TEST_WAIT_MS      1500U
 
 /* 摄像头串口接收缓冲区大小。 */
-#define CAMERA_PACKET_TEXT_MAX_LEN      64
+#define CAMERA_PACKET_TEXT_MAX_LEN      80
 #define CAMERA_DMA_RX_BUFFER_SIZE       128
 /* USER CODE END PD */
 
@@ -445,6 +445,7 @@ volatile int camera_male_x = -1;
 volatile int camera_male_y = -1;
 volatile int camera_female_x = -1;
 volatile int camera_female_y = -1;
+volatile int camera_yaw_cdeg = -32768;
 volatile uint8_t g_vision_parse_mode = VISION_PARSE_MODE_AREA_A;
 
 /* A 区底盘统一配置。 */
@@ -493,6 +494,7 @@ volatile int g_vision_last_male_x = -1;
 volatile int g_vision_last_male_y = -1;
 volatile int g_vision_last_female_x = -1;
 volatile int g_vision_last_female_y = -1;
+volatile int g_vision_last_yaw_cdeg = -32768;
 volatile int g_pollinate_target_y = -1;
 volatile int g_pollinate_y_error = 0;
 volatile float g_pollinate_comp_angle2 = 0.0f;
@@ -1530,12 +1532,12 @@ static void ParseCameraPacketTextIfReady(void)
  */
 static void ParseCameraPacket(char *packet_text)
 {
-  int values[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
+  int values[9] = {-1, -1, -1, -1, -1, -1, -1, -1, -32768};
   int value_index = 0;
   char *token;
 
   token = strtok(packet_text, ",");
-  while ((token != NULL) && (value_index < 8))
+  while ((token != NULL) && (value_index < 9))
   {
     values[value_index] = atoi(token);
     value_index++;
@@ -1562,6 +1564,15 @@ static void ParseCameraPacket(char *packet_text)
       camera_female_x = values[2];
       camera_female_y = values[3];
     }
+
+    if (value_index >= 9)
+    {
+      camera_yaw_cdeg = values[8];
+    }
+    else
+    {
+      camera_yaw_cdeg = -32768;
+    }
   }
   else
   {
@@ -1570,8 +1581,10 @@ static void ParseCameraPacket(char *packet_text)
     camera_male_y = values[1];
     camera_female_x = values[2];
     camera_female_y = values[3];
+    camera_yaw_cdeg = -32768;
   }
 
+  g_vision_last_yaw_cdeg = camera_yaw_cdeg;
   camera_frame_sequence++;
 }
 

@@ -3,7 +3,7 @@
 <title>Static Call Graph - [fashionstar-uart-servo-stm32f103-hal-sdk\fashionstar-uart-servo-stm32f103-hal-sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image fashionstar-uart-servo-stm32f103-hal-sdk\fashionstar-uart-servo-stm32f103-hal-sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu May 14 13:05:13 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Fri May 15 13:43:37 2026
 <BR><P>
 <H3>Maximum Stack Usage =       1132 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1340,7 +1340,7 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[62]"></a>DecideFlowerGenderWithVisionAreaB</STRONG> (Thumb, 390 bytes, Stack size 56 bytes, main.o(i.DecideFlowerGenderWithVisionAreaB))
-<BR><BR>[Stack]<UL><LI>Max Depth = 288<LI>Call Chain = DecideFlowerGenderWithVisionAreaB &rArr; DelayWithBackground &rArr; ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
+<BR><BR>[Stack]<UL><LI>Max Depth = 312<LI>Call Chain = DecideFlowerGenderWithVisionAreaB &rArr; DelayWithBackground &rArr; ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 <LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ServiceBackgroundTasks
@@ -1353,7 +1353,7 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[68]"></a>DelayWithBackground</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, main.o(i.DelayWithBackground))
-<BR><BR>[Stack]<UL><LI>Max Depth = 232<LI>Call Chain = DelayWithBackground &rArr; ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
+<BR><BR>[Stack]<UL><LI>Max Depth = 256<LI>Call Chain = DelayWithBackground &rArr; ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 <LI><a href="#[69]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
@@ -1480,8 +1480,8 @@ Local Symbols
 <LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MoveArmToPollinatePose
 </UL>
 
-<P><STRONG><a name="[be]"></a>ParseCameraPacket</STRONG> (Thumb, 160 bytes, Stack size 48 bytes, main.o(i.ParseCameraPacket))
-<BR><BR>[Stack]<UL><LI>Max Depth = 136<LI>Call Chain = ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
+<P><STRONG><a name="[be]"></a>ParseCameraPacket</STRONG> (Thumb, 194 bytes, Stack size 56 bytes, main.o(i.ParseCameraPacket))
+<BR><BR>[Stack]<UL><LI>Max Depth = 144<LI>Call Chain = ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strtok
 <LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy4
@@ -1490,8 +1490,8 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ParseCameraPacketTextIfReady
 </UL>
 
-<P><STRONG><a name="[c0]"></a>ParseCameraPacketTextIfReady</STRONG> (Thumb, 60 bytes, Stack size 72 bytes, main.o(i.ParseCameraPacketTextIfReady))
-<BR><BR>[Stack]<UL><LI>Max Depth = 208<LI>Call Chain = ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
+<P><STRONG><a name="[c0]"></a>ParseCameraPacketTextIfReady</STRONG> (Thumb, 60 bytes, Stack size 88 bytes, main.o(i.ParseCameraPacketTextIfReady))
+<BR><BR>[Stack]<UL><LI>Max Depth = 232<LI>Call Chain = ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ParseCameraPacket
 <LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strncpy
@@ -1501,7 +1501,7 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[c1]"></a>PlayVoiceMessage</STRONG> (Thumb, 28 bytes, Stack size 16 bytes, main.o(i.PlayVoiceMessage))
-<BR><BR>[Stack]<UL><LI>Max Depth = 248<LI>Call Chain = PlayVoiceMessage &rArr; DelayWithBackground &rArr; ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
+<BR><BR>[Stack]<UL><LI>Max Depth = 272<LI>Call Chain = PlayVoiceMessage &rArr; DelayWithBackground &rArr; ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
 <LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
@@ -1560,7 +1560,7 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[65]"></a>ServiceBackgroundTasks</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, main.o(i.ServiceBackgroundTasks))
-<BR><BR>[Stack]<UL><LI>Max Depth = 216<LI>Call Chain = ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
+<BR><BR>[Stack]<UL><LI>Max Depth = 240<LI>Call Chain = ServiceBackgroundTasks &rArr; ParseCameraPacketTextIfReady &rArr; ParseCameraPacket &rArr; atoi &rArr; strtol &rArr; _strtoul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ParseCameraPacketTextIfReady
 </UL>
