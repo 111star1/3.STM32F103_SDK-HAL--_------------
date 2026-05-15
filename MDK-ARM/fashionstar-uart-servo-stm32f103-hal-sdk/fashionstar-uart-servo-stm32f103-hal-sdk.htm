@@ -3,11 +3,11 @@
 <title>Static Call Graph - [fashionstar-uart-servo-stm32f103-hal-sdk\fashionstar-uart-servo-stm32f103-hal-sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image fashionstar-uart-servo-stm32f103-hal-sdk\fashionstar-uart-servo-stm32f103-hal-sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Fri May 15 22:49:41 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Sat May 16 00:02:58 2026
 <BR><P>
-<H3>Maximum Stack Usage =       1084 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =       1076 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
-main &rArr; RunProgramByMode &rArr; RunAreaCFixedPollination &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
+main &rArr; RunProgramByMode &rArr; RunAreaCSingleFlowerDebug &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
 <P>
 <H3>
 Mutually Recursive functions
@@ -85,7 +85,7 @@ Global Symbols
 <P><STRONG><a name="[37]"></a>__main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry.o(.ARM.Collect$$$$00000000))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f103xb.o(.text)
 </UL>
-<P><STRONG><a name="[db]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
+<P><STRONG><a name="[d7]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
 
 <P><STRONG><a name="[3c]"></a>_main_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
 <BR><BR>[Calls]<UL><LI><a href="#[3d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
@@ -95,17 +95,17 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[3d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
 </UL>
 
-<P><STRONG><a name="[dc]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
+<P><STRONG><a name="[d8]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
 
-<P><STRONG><a name="[dd]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
+<P><STRONG><a name="[d9]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
 
-<P><STRONG><a name="[de]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
+<P><STRONG><a name="[da]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
 
-<P><STRONG><a name="[df]"></a>__rt_lib_shutdown_fini</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry12b.o(.ARM.Collect$$$$0000000E))
+<P><STRONG><a name="[db]"></a>__rt_lib_shutdown_fini</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry12b.o(.ARM.Collect$$$$0000000E))
 
-<P><STRONG><a name="[e0]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000F))
+<P><STRONG><a name="[dc]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000F))
 
-<P><STRONG><a name="[e1]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$00000011))
+<P><STRONG><a name="[dd]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$00000011))
 
 <P><STRONG><a name="[0]"></a>Reset_Handler</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, startup_stm32f103xb.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f103xb.o(RESET)
@@ -235,7 +235,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
 
-<P><STRONG><a name="[e2]"></a>_ll_ushift_r</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llushr.o(.text), UNUSED)
+<P><STRONG><a name="[de]"></a>_ll_ushift_r</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llushr.o(.text), UNUSED)
 
 <P><STRONG><a name="[76]"></a>__aeabi_memcpy</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, memcpya.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_SendPackage_Common
@@ -246,26 +246,26 @@ Global Symbols
 <LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_SendPackage_Common
 </UL>
 
-<P><STRONG><a name="[e3]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
+<P><STRONG><a name="[df]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
 
 <P><STRONG><a name="[3f]"></a>__aeabi_memset</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Called By]<UL><LI><a href="#[40]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_memset$wrapper
 <LI><a href="#[3e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 </UL>
 
-<P><STRONG><a name="[e4]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[e0]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
-<P><STRONG><a name="[e5]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[e1]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[3e]"></a>__aeabi_memclr</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[3f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
 </UL>
 
-<P><STRONG><a name="[d1]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<P><STRONG><a name="[ce]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
-<P><STRONG><a name="[e6]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[e2]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
 <P><STRONG><a name="[40]"></a>_memset$wrapper</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, memseta.o(.text), UNUSED)
 <BR><BR>[Calls]<UL><LI><a href="#[3f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
@@ -361,7 +361,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_QueryServoAngleMTurn
 </UL>
 
-<P><STRONG><a name="[e7]"></a>__aeabi_cfcmpeq</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, cfcmple.o(.text), UNUSED)
+<P><STRONG><a name="[e3]"></a>__aeabi_cfcmpeq</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, cfcmple.o(.text), UNUSED)
 
 <P><STRONG><a name="[7a]"></a>__aeabi_cfcmple</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, cfcmple.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_SetServoAngleMTurnByVelocity
@@ -381,7 +381,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
 
-<P><STRONG><a name="[e8]"></a>_ll_shift_l</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llshl.o(.text), UNUSED)
+<P><STRONG><a name="[e4]"></a>_ll_shift_l</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llshl.o(.text), UNUSED)
 
 <P><STRONG><a name="[43]"></a>strtol</STRONG> (Thumb, 112 bytes, Stack size 32 bytes, strtol.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = strtol &rArr; _strtoul
@@ -393,7 +393,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[41]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;atoi
 </UL>
 
-<P><STRONG><a name="[e9]"></a>__I$use$fp</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, iusefp.o(.text), UNUSED)
+<P><STRONG><a name="[e5]"></a>__I$use$fp</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, iusefp.o(.text), UNUSED)
 
 <P><STRONG><a name="[46]"></a>_float_round</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, fepilogue.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[44]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_fadd
@@ -429,7 +429,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[3c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_main_scatterload
 </UL>
 
-<P><STRONG><a name="[ea]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
+<P><STRONG><a name="[e6]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
 
 <P><STRONG><a name="[4e]"></a>__rt_ctype_table</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, ctype_o.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strtol
@@ -475,7 +475,7 @@ Global Symbols
 <LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART2_UART_Init
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
 <LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_I2C1_Init
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
 <P><STRONG><a name="[63]"></a>FSUS_CalcChecksum</STRONG> (Thumb, 48 bytes, Stack size 384 bytes, fashion_star_uart_servo.o(i.FSUS_CalcChecksum))
@@ -604,7 +604,6 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
 <BR>[Called By]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_prepare
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_move_forward
 <LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
 </UL>
@@ -645,7 +644,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_I2C_Init
 </UL>
 
-<P><STRONG><a name="[cf]"></a>HAL_IncTick</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, stm32f1xx_hal.o(i.HAL_IncTick))
+<P><STRONG><a name="[cc]"></a>HAL_IncTick</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, stm32f1xx_hal.o(i.HAL_IncTick))
 <BR><BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
 </UL>
 
@@ -702,7 +701,7 @@ Global Symbols
 <LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
 <LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetSysClockFreq
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<BR>[Called By]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
 <P><STRONG><a name="[91]"></a>HAL_RCC_GetHCLKFreq</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, stm32f1xx_hal_rcc.o(i.HAL_RCC_GetHCLKFreq))
@@ -739,7 +738,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RCC_Delay
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<BR>[Called By]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
 <P><STRONG><a name="[8b]"></a>HAL_SYSTICK_Config</STRONG> (Thumb, 52 bytes, Stack size 16 bytes, stm32f1xx_hal_cortex.o(i.HAL_SYSTICK_Config))
@@ -752,9 +751,9 @@ Global Symbols
 
 <P><STRONG><a name="[9b]"></a>HAL_UARTEx_RxEventCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.HAL_UARTEx_RxEventCallback))
 <BR><BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
-<LI><a href="#[39]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAReceiveCplt
 <LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Receive_IT
 <LI><a href="#[3a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMARxHalfCplt
+<LI><a href="#[39]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAReceiveCplt
 </UL>
 
 <P><STRONG><a name="[99]"></a>HAL_UART_ErrorCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.HAL_UART_ErrorCallback))
@@ -808,7 +807,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Start_Receive_DMA
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;StartCameraUartReceive
+<BR>[Called By]<UL><LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;StartCameraUartReceive
 </UL>
 
 <P><STRONG><a name="[a6]"></a>HAL_UART_Receive_IT</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, stm32f1xx_hal_uart.o(i.HAL_UART_Receive_IT))
@@ -816,7 +815,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Start_Receive_IT
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;User_Uart_Init
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;User_Uart_Init
 <LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
 </UL>
 
@@ -826,11 +825,11 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RingBuffer_Push
 <LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_IT
 </UL>
-<BR>[Called By]<UL><LI><a href="#[39]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAReceiveCplt
-<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Receive_IT
+<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Receive_IT
+<LI><a href="#[39]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAReceiveCplt
 </UL>
 
-<P><STRONG><a name="[d3]"></a>HAL_UART_RxHalfCpltCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.HAL_UART_RxHalfCpltCallback))
+<P><STRONG><a name="[d0]"></a>HAL_UART_RxHalfCpltCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.HAL_UART_RxHalfCpltCallback))
 <BR><BR>[Called By]<UL><LI><a href="#[3a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMARxHalfCplt
 </UL>
 
@@ -841,14 +840,12 @@ Global Symbols
 <LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_WaitOnFlagUntilTimeout
 </UL>
 <BR>[Called By]<UL><LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PlayVoiceMessage
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_run_synchronous_motion
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_reset_current_position
-<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enable
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SendPositionCommand
+<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_reset_current_position
+<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enable
 <LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Usart_SendAll
 </UL>
 
-<P><STRONG><a name="[d4]"></a>HAL_UART_TxCpltCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.HAL_UART_TxCpltCallback))
+<P><STRONG><a name="[d1]"></a>HAL_UART_TxCpltCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.HAL_UART_TxCpltCallback))
 <BR><BR>[Called By]<UL><LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_EndTransmit_IT
 </UL>
 
@@ -864,7 +861,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[da]"></a>MX_GPIO_Init</STRONG> (Thumb, 84 bytes, Stack size 8 bytes, gpio.o(i.MX_GPIO_Init))
+<P><STRONG><a name="[d6]"></a>MX_GPIO_Init</STRONG> (Thumb, 84 bytes, Stack size 8 bytes, gpio.o(i.MX_GPIO_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = MX_GPIO_Init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -960,7 +957,7 @@ Global Symbols
 <P><STRONG><a name="[64]"></a>RingBuffer_Init</STRONG> (Thumb, 38 bytes, Stack size 12 bytes, ring_buffer.o(i.RingBuffer_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = RingBuffer_Init
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;User_Uart_Init
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;User_Uart_Init
 <LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_SetServoAngleMTurnByVelocity
 <LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_CalcChecksum
 </UL>
@@ -1094,17 +1091,17 @@ Global Symbols
 <P><STRONG><a name="[9]"></a>SysTick_Handler</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, stm32f1xx_it.o(i.SysTick_Handler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = SysTick_Handler
 </UL>
-<BR>[Calls]<UL><LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_IncTick
+<BR>[Calls]<UL><LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_IncTick
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f103xb.o(RESET)
 </UL>
-<P><STRONG><a name="[d0]"></a>SystemClock_Config</STRONG> (Thumb, 102 bytes, Stack size 64 bytes, main.o(i.SystemClock_Config))
+<P><STRONG><a name="[cd]"></a>SystemClock_Config</STRONG> (Thumb, 102 bytes, Stack size 64 bytes, main.o(i.SystemClock_Config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 144<LI>Call Chain = SystemClock_Config &rArr; HAL_RCC_ClockConfig &rArr; HAL_InitTick &rArr; HAL_NVIC_SetPriority &rArr; __NVIC_SetPriority
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
 <LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
 <LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
@@ -1161,7 +1158,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_SendPackage_Common
 </UL>
 
-<P><STRONG><a name="[d5]"></a>User_Uart_Init</STRONG> (Thumb, 54 bytes, Stack size 8 bytes, user_uart.o(i.User_Uart_Init))
+<P><STRONG><a name="[d2]"></a>User_Uart_Init</STRONG> (Thumb, 54 bytes, Stack size 8 bytes, user_uart.o(i.User_Uart_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = User_Uart_Init &rArr; HAL_UART_Receive_IT &rArr; UART_Start_Receive_IT
 </UL>
 <BR>[Calls]<UL><LI><a href="#[64]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RingBuffer_Init
@@ -1176,64 +1173,54 @@ Global Symbols
 <LI><a href="#[41]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;atoi
 </UL>
 
-<P><STRONG><a name="[eb]"></a>__rt_errno_addr</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, errno.o(i.__aeabi_errno_addr), UNUSED)
+<P><STRONG><a name="[e7]"></a>__rt_errno_addr</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, errno.o(i.__aeabi_errno_addr), UNUSED)
 
-<P><STRONG><a name="[ec]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
+<P><STRONG><a name="[e8]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
 
-<P><STRONG><a name="[ed]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
+<P><STRONG><a name="[e9]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
 
-<P><STRONG><a name="[ee]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
-
-<P><STRONG><a name="[ca]"></a>chassis_move_forward</STRONG> (Thumb, 142 bytes, Stack size 24 bytes, steping_motor.o(i.chassis_move_forward))
-<BR><BR>[Stack]<UL><LI>Max Depth = 192<LI>Call Chain = chassis_move_forward &rArr; motor_move_to_pulse_sync &rArr; SendPositionCommand &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
-</UL>
-<BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_run_synchronous_motion
-<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_move_to_pulse_sync
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
-</UL>
+<P><STRONG><a name="[ea]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
 
 <P><STRONG><a name="[c9]"></a>chassis_prepare</STRONG> (Thumb, 116 bytes, Stack size 8 bytes, steping_motor.o(i.chassis_prepare))
 <BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = chassis_prepare &rArr; motor_enable &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_reset_current_position
-<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enable
+<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_reset_current_position
+<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enable
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[c8]"></a>chassis_set_motion_config</STRONG> (Thumb, 34 bytes, Stack size 8 bytes, steping_motor.o(i.chassis_set_motion_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = chassis_set_motion_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LimitMotorRpm
+<BR>[Calls]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LimitMotorRpm
 </UL>
-<BR>[Called By]<UL><LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunProgramByMode
-<LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunProgramByMode
+<LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[35]"></a>main</STRONG> (Thumb, 66 bytes, Stack size 0 bytes, main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1084<LI>Call Chain = main &rArr; RunProgramByMode &rArr; RunAreaCFixedPollination &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
+<BR><BR>[Stack]<UL><LI>Max Depth = 1076<LI>Call Chain = main &rArr; RunProgramByMode &rArr; RunAreaCSingleFlowerDebug &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
 </UL>
-<BR>[Calls]<UL><LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;User_Uart_Init
+<BR>[Calls]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;User_Uart_Init
 <LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART3_UART_Init
 <LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART2_UART_Init
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
 <LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_I2C1_Init
-<LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_GPIO_Init
+<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_GPIO_Init
 <LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_DMA_Init
 <LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
 <LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
-<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;StartCameraUartReceive
-<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunProgramByMode
+<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;StartCameraUartReceive
+<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunProgramByMode
 <LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RefreshPollinateCompDebugStream
 <LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ParseCameraPacketTextIfReady
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> entry9a.o(.ARM.Collect$$$$0000000B)
 </UL>
-<P><STRONG><a name="[d8]"></a>motor_enable</STRONG> (Thumb, 70 bytes, Stack size 24 bytes, steping_motor.o(i.motor_enable))
+<P><STRONG><a name="[d3]"></a>motor_enable</STRONG> (Thumb, 70 bytes, Stack size 24 bytes, steping_motor.o(i.motor_enable))
 <BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = motor_enable &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
@@ -1241,28 +1228,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_prepare
 </UL>
 
-<P><STRONG><a name="[d6]"></a>motor_move_to_pulse_sync</STRONG> (Thumb, 40 bytes, Stack size 40 bytes, steping_motor.o(i.motor_move_to_pulse_sync))
-<BR><BR>[Stack]<UL><LI>Max Depth = 168<LI>Call Chain = motor_move_to_pulse_sync &rArr; SendPositionCommand &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
-</UL>
-<BR>[Calls]<UL><LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SendPositionCommand
-</UL>
-<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_move_forward
-</UL>
-
-<P><STRONG><a name="[d9]"></a>motor_reset_current_position</STRONG> (Thumb, 42 bytes, Stack size 16 bytes, steping_motor.o(i.motor_reset_current_position))
+<P><STRONG><a name="[d4]"></a>motor_reset_current_position</STRONG> (Thumb, 42 bytes, Stack size 16 bytes, steping_motor.o(i.motor_reset_current_position))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = motor_reset_current_position &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
 </UL>
 <BR>[Called By]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_prepare
-</UL>
-
-<P><STRONG><a name="[d7]"></a>motor_run_synchronous_motion</STRONG> (Thumb, 42 bytes, Stack size 16 bytes, steping_motor.o(i.motor_run_synchronous_motion))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = motor_run_synchronous_motion &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
-</UL>
-<BR>[Calls]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
-</UL>
-<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_move_forward
 </UL>
 <P>
 <H3>
@@ -1302,7 +1273,7 @@ Local Symbols
 <LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FillVisionDebugInfo
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[61]"></a>DelayWithBackground</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, main.o(i.DelayWithBackground))
@@ -1382,15 +1353,15 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MoveArmToPose
 </UL>
 
-<P><STRONG><a name="[b2]"></a>MoveArmToAreaCPullbackPose</STRONG> (Thumb, 224 bytes, Stack size 40 bytes, main.o(i.MoveArmToAreaCPullbackPose))
-<BR><BR>[Stack]<UL><LI>Max Depth = 584<LI>Call Chain = MoveArmToAreaCPullbackPose &rArr; FSUS_SetServoAngleMTurnByVelocity &rArr; FSUS_SendPackage_Common &rArr; Usart_SendAll &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
+<P><STRONG><a name="[b2]"></a>MoveArmToAreaCPullbackPose</STRONG> (Thumb, 216 bytes, Stack size 32 bytes, main.o(i.MoveArmToAreaCPullbackPose))
+<BR><BR>[Stack]<UL><LI>Max Depth = 576<LI>Call Chain = MoveArmToAreaCPullbackPose &rArr; FSUS_SetServoAngleMTurnByVelocity &rArr; FSUS_SendPackage_Common &rArr; Usart_SendAll &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FSUS_SetServoAngleMTurnByVelocity
 <LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NormalizeServoTargetNearCurrent
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IsFloatDifferent
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[b4]"></a>MoveArmToAreaCResetPose</STRONG> (Thumb, 272 bytes, Stack size 32 bytes, main.o(i.MoveArmToAreaCResetPose))
@@ -1401,7 +1372,7 @@ Local Symbols
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IsFloatDifferent
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[b5]"></a>MoveArmToPollinatePose</STRONG> (Thumb, 430 bytes, Stack size 48 bytes, main.o(i.MoveArmToPollinatePose))
@@ -1417,7 +1388,7 @@ Local Symbols
 <LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GetAbsoluteFloat
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[b7]"></a>MoveArmToPose</STRONG> (Thumb, 1060 bytes, Stack size 80 bytes, main.o(i.MoveArmToPose))
@@ -1437,7 +1408,7 @@ Local Symbols
 <LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GetAbsoluteFloat
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[b3]"></a>NormalizeServoTargetNearCurrent</STRONG> (Thumb, 76 bytes, Stack size 24 bytes, main.o(i.NormalizeServoTargetNearCurrent))
@@ -1481,7 +1452,7 @@ Local Symbols
 <BR>[Calls]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
 <LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DelayWithBackground
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 
 <P><STRONG><a name="[c0]"></a>RefreshPollinateCompDebugStream</STRONG> (Thumb, 258 bytes, Stack size 104 bytes, main.o(i.RefreshPollinateCompDebugStream))
@@ -1497,12 +1468,11 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[c7]"></a>RunAreaCFixedPollination</STRONG> (Thumb, 186 bytes, Stack size 64 bytes, main.o(i.RunAreaCFixedPollination))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1068<LI>Call Chain = RunAreaCFixedPollination &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
+<P><STRONG><a name="[c7]"></a>RunAreaCSingleFlowerDebug</STRONG> (Thumb, 138 bytes, Stack size 56 bytes, main.o(i.RunAreaCSingleFlowerDebug))
+<BR><BR>[Stack]<UL><LI>Max Depth = 1060<LI>Call Chain = RunAreaCSingleFlowerDebug &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_set_motion_config
 <LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_prepare
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_move_forward
 <LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UpdateVisionDebugGlobals
 <LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PlayVoiceMessage
 <LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MoveArmToPose
@@ -1511,14 +1481,14 @@ Local Symbols
 <LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MoveArmToAreaCPullbackPose
 <LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DecideFlowerGenderWithVisionAreaB
 </UL>
-<BR>[Called By]<UL><LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunProgramByMode
+<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunProgramByMode
 </UL>
 
-<P><STRONG><a name="[cb]"></a>RunProgramByMode</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, main.o(i.RunProgramByMode))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1084<LI>Call Chain = RunProgramByMode &rArr; RunAreaCFixedPollination &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
+<P><STRONG><a name="[ca]"></a>RunProgramByMode</STRONG> (Thumb, 44 bytes, Stack size 16 bytes, main.o(i.RunProgramByMode))
+<BR><BR>[Stack]<UL><LI>Max Depth = 1076<LI>Call Chain = RunProgramByMode &rArr; RunAreaCSingleFlowerDebug &rArr; MoveArmToPose &rArr; FSUS_QueryServoAngleMTurn &rArr; FSUS_RecvPackage &rArr; FSUS_IsValidResponsePackage &rArr; FSUS_CalcChecksum &rArr; FSUS_Package2RingBuffer &rArr; RingBuffer_WriteUShort &rArr; RingBuffer_WriteByteArray &rArr; RingBuffer_Push &rArr; RingBuffer_IsFull &rArr; RingBuffer_GetByteFree
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_set_motion_config
-<LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 </UL>
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
@@ -1557,7 +1527,7 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MoveArmToPose
 </UL>
 
-<P><STRONG><a name="[ce]"></a>StartCameraUartReceive</STRONG> (Thumb, 52 bytes, Stack size 8 bytes, main.o(i.StartCameraUartReceive))
+<P><STRONG><a name="[cb]"></a>StartCameraUartReceive</STRONG> (Thumb, 52 bytes, Stack size 8 bytes, main.o(i.StartCameraUartReceive))
 <BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = StartCameraUartReceive &rArr; HAL_UART_Receive_DMA &rArr; UART_Start_Receive_DMA &rArr; HAL_DMA_Start_IT &rArr; DMA_SetConfig
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_DMA
@@ -1566,7 +1536,7 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[c1]"></a>UpdateVisionDebugGlobals</STRONG> (Thumb, 98 bytes, Stack size 0 bytes, main.o(i.UpdateVisionDebugGlobals))
-<BR><BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCFixedPollination
+<BR><BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RunAreaCSingleFlowerDebug
 <LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RefreshPollinateCompDebugStream
 </UL>
 
@@ -1604,7 +1574,7 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = UART_DMAError
 </UL>
 <BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_EndTxTransfer
+<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_EndTxTransfer
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_EndRxTransfer
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> stm32f1xx_hal_uart.o(i.UART_Start_Receive_DMA)
@@ -1620,26 +1590,26 @@ Local Symbols
 <P><STRONG><a name="[3a]"></a>UART_DMARxHalfCplt</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, stm32f1xx_hal_uart.o(i.UART_DMARxHalfCplt))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = UART_DMARxHalfCplt
 </UL>
-<BR>[Calls]<UL><LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxHalfCpltCallback
+<BR>[Calls]<UL><LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxHalfCpltCallback
 <LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> stm32f1xx_hal_uart.o(i.UART_Start_Receive_DMA)
 </UL>
 <P><STRONG><a name="[97]"></a>UART_EndRxTransfer</STRONG> (Thumb, 108 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.UART_EndRxTransfer))
 <BR><BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
-<LI><a href="#[3b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAError
 <LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_WaitOnFlagUntilTimeout
+<LI><a href="#[3b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAError
 </UL>
 
 <P><STRONG><a name="[9d]"></a>UART_EndTransmit_IT</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, stm32f1xx_hal_uart.o(i.UART_EndTransmit_IT))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = UART_EndTransmit_IT
 </UL>
-<BR>[Calls]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_TxCpltCallback
+<BR>[Calls]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_TxCpltCallback
 </UL>
 <BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 
-<P><STRONG><a name="[d2]"></a>UART_EndTxTransfer</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.UART_EndTxTransfer))
+<P><STRONG><a name="[cf]"></a>UART_EndTxTransfer</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.UART_EndTxTransfer))
 <BR><BR>[Called By]<UL><LI><a href="#[3b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAError
 </UL>
 
@@ -1674,18 +1644,8 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
 </UL>
 
-<P><STRONG><a name="[cd]"></a>LimitMotorRpm</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, steping_motor.o(i.LimitMotorRpm))
+<P><STRONG><a name="[d5]"></a>LimitMotorRpm</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, steping_motor.o(i.LimitMotorRpm))
 <BR><BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;chassis_set_motion_config
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SendPositionCommand
-</UL>
-
-<P><STRONG><a name="[cc]"></a>SendPositionCommand</STRONG> (Thumb, 146 bytes, Stack size 56 bytes, steping_motor.o(i.SendPositionCommand))
-<BR><BR>[Stack]<UL><LI>Max Depth = 128<LI>Call Chain = SendPositionCommand &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout
-</UL>
-<BR>[Calls]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
-<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LimitMotorRpm
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_move_to_pulse_sync
 </UL>
 <P>
 <H3>

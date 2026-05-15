@@ -274,7 +274,7 @@ typedef struct
  *    只执行“复位 -> C区看花位”，不识别、不授粉、不走底盘，
  *    方便单独调试 C 区相机画面和机械臂看花姿态。
  */
-#define PROGRAM_MODE                    64
+#define PROGRAM_MODE                    63
 
 /* 舵机运动速度参数。 */
 #define SERVO_MOVE_SPEED                300.0f
@@ -339,6 +339,18 @@ typedef struct
 #define AREA_C_FLOWER_MOVE_PULSE_STEP   8000U
 #define AREA_C_PLANT_MOVE_PULSE_STEP    20000U
 #define AREA_C_MOVE_FINISH_WAIT_MS      3000U
+#define AREA_C_VISION_TARGET_X_PIXEL    140
+#define AREA_C_VISION_X_DEADBAND_PIXEL  10
+#define AREA_C_VISION_X_GAIN            20.0f
+#define AREA_C_VISION_X_MIN_PULSE       100U
+#define AREA_C_VISION_X_MAX_PULSE       2000U
+#define AREA_C_VISION_X_TIMEOUT_MS      4000
+#define AREA_C_VISION_X_POLL_PERIOD_MS  50
+#define AREA_C_VISION_X_SETTLE_MS       300
+#define AREA_C_VISION_X_CHASSIS_SPEED_RPM 220U
+#define AREA_C_VISION_X_CHASSIS_ACCEL   8U
+#define AREA_C_VISION_X_CHASSIS_MODE    0U
+#define AREA_C_VISION_X_CHASSIS_SYNC_MS 1U
 #define AREA_C_RESET_SERVO3_WAIT_MS     1500U
 #define AREA_C_RESET_SERVO2_WAIT_MS     2000U
 #define AREA_C_PULLBACK_SERVO2_WAIT_MS  2000U
@@ -427,10 +439,10 @@ static const uint8_t area_c_gender_order[9] =
   FLOWER_MALE, FLOWER_FEMALE, FLOWER_MALE,
   FLOWER_FEMALE, FLOWER_FEMALE, FLOWER_MALE
 };
-static const ArmPose area_c_reset_pose = {-5.0f, -184.0f, -93.0f, -105.0f};
-static const ArmPose area_c_look_pose = {-5.0f, -152.0f, -40.0f, -165.0f};
-static const ArmPose area_c_pollinate_pose = {-5.0f, -93.0f, -94.0f, -181.0f};
-static const ArmPose area_c_pullback_pose = {-5.0f, -184.0f, -235.0f, -105.0f};
+static const ArmPose area_c_reset_pose ={-15.0f, -184.0f, -93.0f, -105.0f};
+static const ArmPose area_c_look_pose ={-15.0f, -140.0f, -40.0f, -140.0f};
+static const ArmPose area_c_pollinate_pose = {-15.0f, -93.0f, -94.0f, -191.0f};
+static const ArmPose area_c_pullback_pose = {-15.0f, -184.0f, -235.0f, -105.0f};
 
 /*
  * A 区固定花朵性别表。
@@ -589,6 +601,7 @@ static void RunAreaBFixedPollination(void);
 static void RunAreaBThreePlantFixedPollination(void);
 static void MoveArmToAreaCPullbackPose(void);
 static void MoveArmToAreaCResetPose(void);
+static void CorrectXBeforeAreaCLookPose(void);
 static void RunAreaCFixedPollination(void);
 static void RunAreaCSingleFlowerDebug(void);
 static void RunAreaCLookPoseDebug(void);
@@ -2423,8 +2436,6 @@ static void MoveArmToAreaCPullbackPose(void)
   float servo2_target;
   float servo3_target;
   float servo4_target;
-  uint32_t servo3_lead_wait_ms;
-  uint32_t servo4_lead_wait_ms;
 
   if ((arm_pose_initialized == 0U) || (IsFloatDifferent(current_servo1_angle, area_c_pullback_pose.angle1, ARM_ANGLE_COMPARE_EPSILON) != 0U))
   {
@@ -2435,28 +2446,12 @@ static void MoveArmToAreaCPullbackPose(void)
 
   servo3_target = NormalizeServoTargetNearCurrent(current_servo3_angle, area_c_pullback_pose.angle3);
   FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 3, servo3_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
-  servo3_lead_wait_ms = 1500U;
-  servo4_lead_wait_ms = SERVO4_CHANGE_WAIT_MS;
-  if (PROGRAM_MODE == 63)
-  {
-    DelayWithBackground(2500U);
-  }
-  else
-  {
-    DelayWithBackground(servo3_lead_wait_ms);
-  }
+  DelayWithBackground(2500U);
   current_servo3_angle = servo3_target;
 
   servo4_target = NormalizeServoTargetNearCurrent(current_servo4_angle, area_c_pullback_pose.angle4);
   FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 4, servo4_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
-  if (PROGRAM_MODE == 63)
-  {
-    DelayWithBackground(servo4_lead_wait_ms / 2U);
-  }
-  else
-  {
-    DelayWithBackground(servo4_lead_wait_ms);
-  }
+  DelayWithBackground(SERVO4_CHANGE_WAIT_MS / 2U);
   current_servo4_angle = servo4_target;
 
   servo2_target = NormalizeServoTargetNearCurrent(current_servo2_angle, area_c_pullback_pose.angle2);
@@ -2465,6 +2460,95 @@ static void MoveArmToAreaCPullbackPose(void)
   current_servo2_angle = servo2_target;
 
   arm_pose_initialized = 1U;
+}
+
+static void CorrectXBeforeAreaCLookPose(void)
+{
+  uint32_t start_tick;
+  uint8_t last_sequence;
+  int current_x;
+  int x_error;
+  float pulse_output;
+  int output_pulse;
+  int total_pulse;
+  ChassisMotionConfig x_pid_motion_config;
+
+  g_x_pid_target_x = AREA_C_VISION_TARGET_X_PIXEL;
+  g_x_pid_current_x = -1;
+  g_x_pid_error = 0;
+  g_x_pid_output = 0.0f;
+  g_x_pid_output_pulse = 0;
+  g_x_pid_total_pulse = 0;
+
+  x_pid_motion_config.speed_rpm = AREA_C_VISION_X_CHASSIS_SPEED_RPM;
+  x_pid_motion_config.accel = AREA_C_VISION_X_CHASSIS_ACCEL;
+  x_pid_motion_config.mode = AREA_C_VISION_X_CHASSIS_MODE;
+  x_pid_motion_config.sync_delay_ms = AREA_C_VISION_X_CHASSIS_SYNC_MS;
+  chassis_set_motion_config(&x_pid_motion_config);
+  chassis_prepare();
+
+  MoveArmToPose(&area_c_look_pose, FLOWER_LOOK_WAIT_MS);
+
+  start_tick = HAL_GetTick();
+  last_sequence = camera_frame_sequence;
+  total_pulse = 0;
+
+  while ((HAL_GetTick() - start_tick) < AREA_C_VISION_X_TIMEOUT_MS)
+  {
+    ServiceBackgroundTasks();
+
+    if (camera_frame_sequence == last_sequence)
+    {
+      DelayWithBackground(AREA_C_VISION_X_POLL_PERIOD_MS);
+      continue;
+    }
+
+    last_sequence = camera_frame_sequence;
+    if (GetValidVisionXForCalibration(&current_x) == 0U)
+    {
+      DelayWithBackground(AREA_C_VISION_X_POLL_PERIOD_MS);
+      continue;
+    }
+
+    x_error = current_x - AREA_C_VISION_TARGET_X_PIXEL;
+    g_x_pid_current_x = current_x;
+    g_x_pid_error = x_error;
+
+    if (GetAbsoluteInt(x_error) <= AREA_C_VISION_X_DEADBAND_PIXEL)
+    {
+      DelayWithBackground(AREA_C_VISION_X_SETTLE_MS);
+      return;
+    }
+
+    pulse_output = (float)x_error * AREA_C_VISION_X_GAIN;
+    pulse_output = ClampFloatValue(pulse_output,
+                                   -(float)AREA_C_VISION_X_MAX_PULSE,
+                                   (float)AREA_C_VISION_X_MAX_PULSE);
+    output_pulse = (int)pulse_output;
+
+    if (output_pulse == 0)
+    {
+      output_pulse = (x_error > 0) ? (int)AREA_C_VISION_X_MIN_PULSE : -(int)AREA_C_VISION_X_MIN_PULSE;
+    }
+    else if (GetAbsoluteInt(output_pulse) < (int)AREA_C_VISION_X_MIN_PULSE)
+    {
+      output_pulse = (output_pulse > 0) ? (int)AREA_C_VISION_X_MIN_PULSE : -(int)AREA_C_VISION_X_MIN_PULSE;
+    }
+
+    g_x_pid_output = pulse_output;
+    g_x_pid_output_pulse = output_pulse;
+    total_pulse += output_pulse;
+    g_x_pid_total_pulse = total_pulse;
+
+    if (output_pulse > 0)
+    {
+      chassis_move_forward((uint32_t)output_pulse, AREA_C_VISION_X_SETTLE_MS);
+    }
+    else
+    {
+      chassis_move_backward((uint32_t)(-output_pulse), AREA_C_VISION_X_SETTLE_MS);
+    }
+  }
 }
 
 static void RunAreaCFixedPollination(void)
@@ -2487,12 +2571,21 @@ static void RunAreaCFixedPollination(void)
 
   for (flower_index = 0U; flower_index < 9U; flower_index++)
   {
+    if ((flower_index % 3U) == 0U)
+    {
+      CorrectXBeforeAreaCLookPose();
+    }
+
     MoveArmToPose(&area_c_look_pose, FLOWER_LOOK_WAIT_MS);
     decision = DecideFlowerGenderWithVisionAreaB(area_c_gender_order[flower_index], &debug_info);
     UpdateVisionDebugGlobals(&debug_info);
 
     if (decision.gender == FLOWER_FEMALE)
     {
+      if ((flower_index % 3U) != 0U)
+      {
+        CorrectXBeforeAreaCLookPose();
+      }
       PlayVoiceMessage(voice_female_data, (uint16_t)sizeof(voice_female_data));
       MoveArmToPollinatePose(&area_c_pollinate_pose, FLOWER_TOUCH_WAIT_MS);
       MoveArmToAreaCPullbackPose();

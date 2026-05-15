@@ -39,6 +39,22 @@ Section Cross References
     main.o(i.CameraUart_RxByteHandler) refers to main.o(.bss) for camera_packet_buffer
     main.o(i.ClampFloatValue) refers to cfcmple.o(.text) for __aeabi_cfcmple
     main.o(i.ClampFloatValue) refers to cfrcmple.o(.text) for __aeabi_cfrcmple
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to steping_motor.o(i.chassis_set_motion_config) for chassis_set_motion_config
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to steping_motor.o(i.chassis_prepare) for chassis_prepare
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(i.MoveArmToPose) for MoveArmToPose
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to stm32f1xx_hal.o(i.HAL_GetTick) for HAL_GetTick
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(i.ServiceBackgroundTasks) for ServiceBackgroundTasks
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(i.DelayWithBackground) for DelayWithBackground
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(i.GetValidVisionXForCalibration) for GetValidVisionXForCalibration
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(i.GetAbsoluteInt) for GetAbsoluteInt
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to fflti.o(.text) for __aeabi_i2f
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to fmul.o(.text) for __aeabi_fmul
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(i.ClampFloatValue) for ClampFloatValue
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to ffixi.o(.text) for __aeabi_f2iz
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to steping_motor.o(i.chassis_move_forward) for chassis_move_forward
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to steping_motor.o(i.chassis_move_backward) for chassis_move_backward
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(.data) for g_x_pid_target_x
+    main.o(i.CorrectXBeforeAreaCLookPose) refers to main.o(.constdata) for area_c_look_pose
     main.o(i.CorrectXBeforeLookPose) refers to main.o(i.GetLookPose) for GetLookPose
     main.o(i.CorrectXBeforeLookPose) refers to steping_motor.o(i.chassis_set_motion_config) for chassis_set_motion_config
     main.o(i.CorrectXBeforeLookPose) refers to steping_motor.o(i.chassis_prepare) for chassis_prepare
@@ -227,6 +243,7 @@ Section Cross References
     main.o(i.RunAreaCFixedPollination) refers to steping_motor.o(i.chassis_set_motion_config) for chassis_set_motion_config
     main.o(i.RunAreaCFixedPollination) refers to steping_motor.o(i.chassis_prepare) for chassis_prepare
     main.o(i.RunAreaCFixedPollination) refers to main.o(i.MoveArmToPose) for MoveArmToPose
+    main.o(i.RunAreaCFixedPollination) refers to main.o(i.CorrectXBeforeAreaCLookPose) for CorrectXBeforeAreaCLookPose
     main.o(i.RunAreaCFixedPollination) refers to main.o(i.DecideFlowerGenderWithVisionAreaB) for DecideFlowerGenderWithVisionAreaB
     main.o(i.RunAreaCFixedPollination) refers to main.o(i.UpdateVisionDebugGlobals) for UpdateVisionDebugGlobals
     main.o(i.RunAreaCFixedPollination) refers to main.o(i.PlayVoiceMessage) for PlayVoiceMessage
@@ -236,6 +253,9 @@ Section Cross References
     main.o(i.RunAreaCFixedPollination) refers to steping_motor.o(i.chassis_move_forward) for chassis_move_forward
     main.o(i.RunAreaCFixedPollination) refers to main.o(.data) for g_vision_parse_mode
     main.o(i.RunAreaCFixedPollination) refers to main.o(.constdata) for area_a_car_config
+    main.o(i.RunAreaCLookPoseDebug) refers to main.o(i.MoveArmToPose) for MoveArmToPose
+    main.o(i.RunAreaCLookPoseDebug) refers to main.o(.data) for arm_pose_initialized
+    main.o(i.RunAreaCLookPoseDebug) refers to main.o(.constdata) for area_c_reset_pose
     main.o(i.RunAreaCSingleFlowerDebug) refers to steping_motor.o(i.chassis_set_motion_config) for chassis_set_motion_config
     main.o(i.RunAreaCSingleFlowerDebug) refers to steping_motor.o(i.chassis_prepare) for chassis_prepare
     main.o(i.RunAreaCSingleFlowerDebug) refers to main.o(i.MoveArmToPose) for MoveArmToPose
@@ -270,7 +290,7 @@ Section Cross References
     main.o(i.RunPollinateCompMoveDebugPose) refers to main.o(.data) for g_vision_parse_mode
     main.o(i.RunPollinateCompMoveDebugPose) refers to main.o(.constdata) for right_reset_pose
     main.o(i.RunProgramByMode) refers to steping_motor.o(i.chassis_set_motion_config) for chassis_set_motion_config
-    main.o(i.RunProgramByMode) refers to main.o(i.RunAreaCFixedPollination) for RunAreaCFixedPollination
+    main.o(i.RunProgramByMode) refers to main.o(i.RunAreaCSingleFlowerDebug) for RunAreaCSingleFlowerDebug
     main.o(i.RunProgramByMode) refers to main.o(.constdata) for area_a_car_config
     main.o(i.RunServo23Mode12PathTest) refers to fashion_star_uart_servo.o(i.FSUS_QueryServoAngleMTurn) for FSUS_QueryServoAngleMTurn
     main.o(i.RunServo23Mode12PathTest) refers to main.o(i.NormalizeServoTargetNearCurrent) for NormalizeServoTargetNearCurrent
@@ -1595,6 +1615,7 @@ Removing Unused input sections from the image.
     Removing main.o(.rrx_text), (6 bytes).
     Removing main.o(i.BuildAreaBCompensatedPollinatePose), (252 bytes).
     Removing main.o(i.ClampFloatValue), (40 bytes).
+    Removing main.o(i.CorrectXBeforeAreaCLookPose), (356 bytes).
     Removing main.o(i.CorrectXBeforeLookPose), (384 bytes).
     Removing main.o(i.DecideFlowerGenderWithVision), (416 bytes).
     Removing main.o(i.GetAbsoluteInt), (14 bytes).
@@ -1613,7 +1634,8 @@ Removing Unused input sections from the image.
     Removing main.o(i.RunAreaBFixedPollination), (244 bytes).
     Removing main.o(i.RunAreaBThreePlantFixedPollination), (256 bytes).
     Removing main.o(i.RunAreaBVisionDebug), (112 bytes).
-    Removing main.o(i.RunAreaCSingleFlowerDebug), (168 bytes).
+    Removing main.o(i.RunAreaCFixedPollination), (252 bytes).
+    Removing main.o(i.RunAreaCLookPoseDebug), (44 bytes).
     Removing main.o(i.RunChassisStepDebugTest), (66 bytes).
     Removing main.o(i.RunFullMode12PathTest), (44 bytes).
     Removing main.o(i.RunPollinateCompDebugPose), (36 bytes).
@@ -2015,12 +2037,16 @@ Removing Unused input sections from the image.
     Removing steping_motor.o(.rrx_text), (6 bytes).
     Removing steping_motor.o(i.ConvertAngleToPulse), (64 bytes).
     Removing steping_motor.o(i.GetOppositeDirection), (12 bytes).
+    Removing steping_motor.o(i.SendPositionCommand), (152 bytes).
     Removing steping_motor.o(i.chassis_move_backward), (172 bytes).
+    Removing steping_motor.o(i.chassis_move_forward), (148 bytes).
     Removing steping_motor.o(i.chassis_run_debug_test), (392 bytes).
     Removing steping_motor.o(i.motor_move_to_pulse), (40 bytes).
+    Removing steping_motor.o(i.motor_move_to_pulse_sync), (40 bytes).
     Removing steping_motor.o(i.motor_rotate_fixed_angle), (44 bytes).
     Removing steping_motor.o(i.motor_rotate_fixed_angle_sync), (44 bytes).
     Removing steping_motor.o(i.motor_rotate_fixed_speed), (96 bytes).
+    Removing steping_motor.o(i.motor_run_synchronous_motion), (48 bytes).
     Removing fdiv.o(.text), (124 bytes).
     Removing dadd.o(.text), (334 bytes).
     Removing fflti.o(.text), (18 bytes).
@@ -2038,7 +2064,7 @@ Removing Unused input sections from the image.
     Removing cdrcmple.o(.text), (48 bytes).
     Removing fpstat.o(.text), (4 bytes).
 
-448 unused section(s) (total 58469 bytes) removed from the image.
+454 unused section(s) (total 59341 bytes) removed from the image.
 
 ==============================================================================
 
@@ -2070,13 +2096,13 @@ Image Symbol Table
     ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c 0x00000000   Number         0  stm32f1xx_hal_rcc_ex.o ABSOLUTE
     ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c 0x00000000   Number         0  stm32f1xx_hal_uart.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  ctype_o.o ABSOLUTE
-    ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isgraph_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isalnum_o.o ABSOLUTE
+    ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isblank_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isxdigit_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isalpha_o.o ABSOLUTE
-    ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isblank_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  iscntrl_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isdigit_o.o ABSOLUTE
+    ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isgraph_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  islower_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  isprint_o.o ABSOLUTE
     ../clib/microlib/ctype/ctype.c           0x00000000   Number         0  ispunct_o.o ABSOLUTE
@@ -2085,94 +2111,94 @@ Image Symbol Table
     ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
     ../clib/microlib/errno.c                 0x00000000   Number         0  errno.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry12a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloc.o ABSOLUTE
-    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocra.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocr.o ABSOLUTE
     ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloca.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocra.o ABSOLUTE
     ../clib/microlib/malloc/mvars.c          0x00000000   Number         0  mvars.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
     ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
     ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
-    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
     ../clib/microlib/string/strncpy.c        0x00000000   Number         0  strncpy.o ABSOLUTE
-    ../clib/microlib/string/strtok.c         0x00000000   Number         0  strtok_r.o ABSOLUTE
     ../clib/microlib/string/strtok.c         0x00000000   Number         0  strtok.o ABSOLUTE
+    ../clib/microlib/string/strtok.c         0x00000000   Number         0  strtok_r.o ABSOLUTE
     ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
-    ../clib/scanf.c                          0x00000000   Number         0  _chval.o ABSOLUTE
-    ../clib/scanf.c                          0x00000000   Number         0  strtol.o ABSOLUTE
     ../clib/scanf.c                          0x00000000   Number         0  atoi.o ABSOLUTE
     ../clib/scanf.c                          0x00000000   Number         0  _strtoul.o ABSOLUTE
+    ../clib/scanf.c                          0x00000000   Number         0  _chval.o ABSOLUTE
+    ../clib/scanf.c                          0x00000000   Number         0  strtol.o ABSOLUTE
     ../fplib/microlib/d2f.c                  0x00000000   Number         0  d2f.o ABSOLUTE
     ../fplib/microlib/f2d.c                  0x00000000   Number         0  f2d.o ABSOLUTE
     ../fplib/microlib/fpadd.c                0x00000000   Number         0  fadd.o ABSOLUTE
     ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
     ../fplib/microlib/fpdiv.c                0x00000000   Number         0  fdiv.o ABSOLUTE
     ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
-    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
-    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixir.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixi.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
-    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixui.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixir.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixi.o ABSOLUTE
-    ../fplib/microlib/fpflt.c                0x00000000   Number         0  dflti.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixui.o ABSOLUTE
     ../fplib/microlib/fpflt.c                0x00000000   Number         0  fflti.o ABSOLUTE
     ../fplib/microlib/fpflt.c                0x00000000   Number         0  ffltui.o ABSOLUTE
-    ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  dflti.o ABSOLUTE
     ../fplib/microlib/fpmul.c                0x00000000   Number         0  fmul.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
     ../fplib/microlib/fprnd.c                0x00000000   Number         0  frnd.o ABSOLUTE
-    ../fplib/microlib/fpscalb.c              0x00000000   Number         0  dscalb.o ABSOLUTE
     ../fplib/microlib/fpscalb.c              0x00000000   Number         0  fscalb.o ABSOLUTE
+    ../fplib/microlib/fpscalb.c              0x00000000   Number         0  dscalb.o ABSOLUTE
     ../fplib/microlib/fpsqrt.c               0x00000000   Number         0  fsqrt.o ABSOLUTE
     ../fplib/microlib/fpstat.c               0x00000000   Number         0  fpstat.o ABSOLUTE
-    ../mathlib/acosf.c                       0x00000000   Number         0  acosf.o ABSOLUTE
     ../mathlib/acosf.c                       0x00000000   Number         0  acosf_x.o ABSOLUTE
-    ../mathlib/atan2f.c                      0x00000000   Number         0  atan2f_x.o ABSOLUTE
+    ../mathlib/acosf.c                       0x00000000   Number         0  acosf.o ABSOLUTE
     ../mathlib/atan2f.c                      0x00000000   Number         0  atan2f.o ABSOLUTE
+    ../mathlib/atan2f.c                      0x00000000   Number         0  atan2f_x.o ABSOLUTE
     ../mathlib/dunder.c                      0x00000000   Number         0  dunder.o ABSOLUTE
     ../mathlib/fpclassifyf.c                 0x00000000   Number         0  fpclassifyf.o ABSOLUTE
     ../mathlib/funder.c                      0x00000000   Number         0  funder.o ABSOLUTE
-    ../mathlib/log.c                         0x00000000   Number         0  log_x.o ABSOLUTE
     ../mathlib/log.c                         0x00000000   Number         0  log.o ABSOLUTE
+    ../mathlib/log.c                         0x00000000   Number         0  log_x.o ABSOLUTE
     ../mathlib/poly.c                        0x00000000   Number         0  poly.o ABSOLUTE
-    ../mathlib/powf.c                        0x00000000   Number         0  powf_x.o ABSOLUTE
     ../mathlib/powf.c                        0x00000000   Number         0  powf.o ABSOLUTE
+    ../mathlib/powf.c                        0x00000000   Number         0  powf_x.o ABSOLUTE
     ../mathlib/qnan.c                        0x00000000   Number         0  qnan.o ABSOLUTE
     ../mathlib/rredf.c                       0x00000000   Number         0  rredf.o ABSOLUTE
     ../mathlib/sinf.c                        0x00000000   Number         0  sinf.o ABSOLUTE
     ../mathlib/sinf.c                        0x00000000   Number         0  sinf_x.o ABSOLUTE
-    ../mathlib/sqrtf.c                       0x00000000   Number         0  sqrtf.o ABSOLUTE
     ../mathlib/sqrtf.c                       0x00000000   Number         0  sqrtf_x.o ABSOLUTE
+    ../mathlib/sqrtf.c                       0x00000000   Number         0  sqrtf.o ABSOLUTE
     ..\Core\Src\dma.c                        0x00000000   Number         0  dma.o ABSOLUTE
     ..\Core\Src\gpio.c                       0x00000000   Number         0  gpio.o ABSOLUTE
     ..\Core\Src\i2c.c                        0x00000000   Number         0  i2c.o ABSOLUTE
@@ -2246,8 +2272,8 @@ Image Symbol Table
     .text                                    0x080004c0   Section       20  cfrcmple.o(.text)
     .text                                    0x080004d4   Section        0  llshl.o(.text)
     .text                                    0x080004f2   Section        0  strtol.o(.text)
-    .text                                    0x08000562   Section        0  fepilogue.o(.text)
     .text                                    0x08000562   Section        0  iusefp.o(.text)
+    .text                                    0x08000562   Section        0  fepilogue.o(.text)
     .text                                    0x080005d0   Section        0  depilogue.o(.text)
     .text                                    0x0800068c   Section       36  init.o(.text)
     .text                                    0x080006b0   Section        0  ctype_o.o(.text)
@@ -2339,162 +2365,157 @@ Image Symbol Table
     i.MX_USART3_UART_Init                    0x08002a08   Section        0  usart.o(i.MX_USART3_UART_Init)
     i.MemManage_Handler                      0x08002a40   Section        0  stm32f1xx_it.o(i.MemManage_Handler)
     i.MoveArmToAreaCPullbackPose             0x08002a44   Section        0  main.o(i.MoveArmToAreaCPullbackPose)
-    MoveArmToAreaCPullbackPose               0x08002a45   Thumb Code   224  main.o(i.MoveArmToAreaCPullbackPose)
-    i.MoveArmToAreaCResetPose                0x08002b48   Section        0  main.o(i.MoveArmToAreaCResetPose)
-    MoveArmToAreaCResetPose                  0x08002b49   Thumb Code   272  main.o(i.MoveArmToAreaCResetPose)
-    i.MoveArmToPollinatePose                 0x08002c7c   Section        0  main.o(i.MoveArmToPollinatePose)
-    MoveArmToPollinatePose                   0x08002c7d   Thumb Code   430  main.o(i.MoveArmToPollinatePose)
-    i.MoveArmToPose                          0x08002e54   Section        0  main.o(i.MoveArmToPose)
-    MoveArmToPose                            0x08002e55   Thumb Code  1060  main.o(i.MoveArmToPose)
-    i.NMI_Handler                            0x08003278   Section        0  stm32f1xx_it.o(i.NMI_Handler)
-    i.NormalizeServoTargetNearCurrent        0x0800327c   Section        0  main.o(i.NormalizeServoTargetNearCurrent)
-    NormalizeServoTargetNearCurrent          0x0800327d   Thumb Code    76  main.o(i.NormalizeServoTargetNearCurrent)
-    i.ParseCameraPacket                      0x080032d4   Section        0  main.o(i.ParseCameraPacket)
-    ParseCameraPacket                        0x080032d5   Thumb Code   194  main.o(i.ParseCameraPacket)
-    i.ParseCameraPacketTextIfReady           0x080033c4   Section        0  main.o(i.ParseCameraPacketTextIfReady)
-    ParseCameraPacketTextIfReady             0x080033c5   Thumb Code    60  main.o(i.ParseCameraPacketTextIfReady)
-    i.PendSV_Handler                         0x0800340c   Section        0  stm32f1xx_it.o(i.PendSV_Handler)
-    i.PlayVoiceMessage                       0x08003410   Section        0  main.o(i.PlayVoiceMessage)
-    PlayVoiceMessage                         0x08003411   Thumb Code    28  main.o(i.PlayVoiceMessage)
-    i.RCC_Delay                              0x08003430   Section        0  stm32f1xx_hal_rcc.o(i.RCC_Delay)
-    RCC_Delay                                0x08003431   Thumb Code    36  stm32f1xx_hal_rcc.o(i.RCC_Delay)
-    i.RefreshPollinateCompDebugStream        0x08003458   Section        0  main.o(i.RefreshPollinateCompDebugStream)
-    RefreshPollinateCompDebugStream          0x08003459   Thumb Code   258  main.o(i.RefreshPollinateCompDebugStream)
-    i.RingBuffer_GetByteFree                 0x0800357c   Section        0  ring_buffer.o(i.RingBuffer_GetByteFree)
-    i.RingBuffer_GetByteUsed                 0x08003594   Section        0  ring_buffer.o(i.RingBuffer_GetByteUsed)
-    i.RingBuffer_GetCapacity                 0x080035b6   Section        0  ring_buffer.o(i.RingBuffer_GetCapacity)
-    i.RingBuffer_GetChecksum                 0x080035c0   Section        0  ring_buffer.o(i.RingBuffer_GetChecksum)
-    i.RingBuffer_GetValueByIndex             0x080035f8   Section        0  ring_buffer.o(i.RingBuffer_GetValueByIndex)
-    i.RingBuffer_Init                        0x08003624   Section        0  ring_buffer.o(i.RingBuffer_Init)
-    i.RingBuffer_IsEmpty                     0x0800364a   Section        0  ring_buffer.o(i.RingBuffer_IsEmpty)
-    i.RingBuffer_IsFull                      0x08003668   Section        0  ring_buffer.o(i.RingBuffer_IsFull)
-    i.RingBuffer_PeekByte                    0x0800367c   Section        0  ring_buffer.o(i.RingBuffer_PeekByte)
-    i.RingBuffer_PeekUShort                  0x080036a8   Section        0  ring_buffer.o(i.RingBuffer_PeekUShort)
-    i.RingBuffer_Pop                         0x080036e8   Section        0  ring_buffer.o(i.RingBuffer_Pop)
-    i.RingBuffer_Push                        0x0800371a   Section        0  ring_buffer.o(i.RingBuffer_Push)
-    i.RingBuffer_ReadByte                    0x08003744   Section        0  ring_buffer.o(i.RingBuffer_ReadByte)
-    i.RingBuffer_ReadByteArray               0x08003750   Section        0  ring_buffer.o(i.RingBuffer_ReadByteArray)
-    i.RingBuffer_ReadUShort                  0x0800376e   Section        0  ring_buffer.o(i.RingBuffer_ReadUShort)
-    i.RingBuffer_WriteByte                   0x08003784   Section        0  ring_buffer.o(i.RingBuffer_WriteByte)
-    i.RingBuffer_WriteByteArray              0x08003794   Section        0  ring_buffer.o(i.RingBuffer_WriteByteArray)
-    i.RingBuffer_WriteLong                   0x080037b2   Section        0  ring_buffer.o(i.RingBuffer_WriteLong)
-    i.RingBuffer_WriteShort                  0x080037c4   Section        0  ring_buffer.o(i.RingBuffer_WriteShort)
-    i.RingBuffer_WriteUShort                 0x080037d6   Section        0  ring_buffer.o(i.RingBuffer_WriteUShort)
-    i.RunAreaCFixedPollination               0x080037e8   Section        0  main.o(i.RunAreaCFixedPollination)
-    RunAreaCFixedPollination                 0x080037e9   Thumb Code   186  main.o(i.RunAreaCFixedPollination)
-    i.RunProgramByMode                       0x080038c4   Section        0  main.o(i.RunProgramByMode)
-    RunProgramByMode                         0x080038c5   Thumb Code    44  main.o(i.RunProgramByMode)
-    i.SVC_Handler                            0x080038f4   Section        0  stm32f1xx_it.o(i.SVC_Handler)
-    i.SendPositionCommand                    0x080038f8   Section        0  steping_motor.o(i.SendPositionCommand)
-    SendPositionCommand                      0x080038f9   Thumb Code   146  steping_motor.o(i.SendPositionCommand)
-    i.ServiceBackgroundTasks                 0x08003990   Section        0  main.o(i.ServiceBackgroundTasks)
-    ServiceBackgroundTasks                   0x08003991   Thumb Code     8  main.o(i.ServiceBackgroundTasks)
-    i.ShouldDelayServo4ForAreaBReverseEntry  0x08003998   Section        0  main.o(i.ShouldDelayServo4ForAreaBReverseEntry)
-    ShouldDelayServo4ForAreaBReverseEntry    0x08003999   Thumb Code   110  main.o(i.ShouldDelayServo4ForAreaBReverseEntry)
-    i.ShouldUseAreaARetractSafeOrder         0x08003a38   Section        0  main.o(i.ShouldUseAreaARetractSafeOrder)
-    ShouldUseAreaARetractSafeOrder           0x08003a39   Thumb Code   170  main.o(i.ShouldUseAreaARetractSafeOrder)
-    i.ShouldUseAreaBReverseSafeTurnPose      0x08003b08   Section        0  main.o(i.ShouldUseAreaBReverseSafeTurnPose)
-    ShouldUseAreaBReverseSafeTurnPose        0x08003b09   Thumb Code    78  main.o(i.ShouldUseAreaBReverseSafeTurnPose)
-    i.StartCameraUartReceive                 0x08003b80   Section        0  main.o(i.StartCameraUartReceive)
-    StartCameraUartReceive                   0x08003b81   Thumb Code    52  main.o(i.StartCameraUartReceive)
-    i.SysTick_Handler                        0x08003bd0   Section        0  stm32f1xx_it.o(i.SysTick_Handler)
-    i.SystemClock_Config                     0x08003bd8   Section        0  main.o(i.SystemClock_Config)
-    i.SystemInit                             0x08003c3e   Section        0  system_stm32f1xx.o(i.SystemInit)
-    i.UART_DMAAbortOnError                   0x08003c40   Section        0  stm32f1xx_hal_uart.o(i.UART_DMAAbortOnError)
-    UART_DMAAbortOnError                     0x08003c41   Thumb Code    20  stm32f1xx_hal_uart.o(i.UART_DMAAbortOnError)
-    i.UART_DMAError                          0x08003c54   Section        0  stm32f1xx_hal_uart.o(i.UART_DMAError)
-    UART_DMAError                            0x08003c55   Thumb Code    80  stm32f1xx_hal_uart.o(i.UART_DMAError)
-    i.UART_DMAReceiveCplt                    0x08003ca4   Section        0  stm32f1xx_hal_uart.o(i.UART_DMAReceiveCplt)
-    UART_DMAReceiveCplt                      0x08003ca5   Thumb Code   180  stm32f1xx_hal_uart.o(i.UART_DMAReceiveCplt)
-    i.UART_DMARxHalfCplt                     0x08003d58   Section        0  stm32f1xx_hal_uart.o(i.UART_DMARxHalfCplt)
-    UART_DMARxHalfCplt                       0x08003d59   Thumb Code    36  stm32f1xx_hal_uart.o(i.UART_DMARxHalfCplt)
-    i.UART_EndRxTransfer                     0x08003d7c   Section        0  stm32f1xx_hal_uart.o(i.UART_EndRxTransfer)
-    UART_EndRxTransfer                       0x08003d7d   Thumb Code   108  stm32f1xx_hal_uart.o(i.UART_EndRxTransfer)
-    i.UART_EndTransmit_IT                    0x08003de8   Section        0  stm32f1xx_hal_uart.o(i.UART_EndTransmit_IT)
-    UART_EndTransmit_IT                      0x08003de9   Thumb Code    32  stm32f1xx_hal_uart.o(i.UART_EndTransmit_IT)
-    i.UART_EndTxTransfer                     0x08003e08   Section        0  stm32f1xx_hal_uart.o(i.UART_EndTxTransfer)
-    UART_EndTxTransfer                       0x08003e09   Thumb Code    38  stm32f1xx_hal_uart.o(i.UART_EndTxTransfer)
-    i.UART_Receive_IT                        0x08003e2e   Section        0  stm32f1xx_hal_uart.o(i.UART_Receive_IT)
-    UART_Receive_IT                          0x08003e2f   Thumb Code   252  stm32f1xx_hal_uart.o(i.UART_Receive_IT)
-    i.UART_SetConfig                         0x08003f2c   Section        0  stm32f1xx_hal_uart.o(i.UART_SetConfig)
-    UART_SetConfig                           0x08003f2d   Thumb Code   248  stm32f1xx_hal_uart.o(i.UART_SetConfig)
-    i.UART_Start_Receive_DMA                 0x08004028   Section        0  stm32f1xx_hal_uart.o(i.UART_Start_Receive_DMA)
-    i.UART_Start_Receive_IT                  0x080040f0   Section        0  stm32f1xx_hal_uart.o(i.UART_Start_Receive_IT)
-    i.UART_Transmit_IT                       0x08004130   Section        0  stm32f1xx_hal_uart.o(i.UART_Transmit_IT)
-    UART_Transmit_IT                         0x08004131   Thumb Code    96  stm32f1xx_hal_uart.o(i.UART_Transmit_IT)
-    i.UART_WaitOnFlagUntilTimeout            0x08004190   Section        0  stm32f1xx_hal_uart.o(i.UART_WaitOnFlagUntilTimeout)
-    UART_WaitOnFlagUntilTimeout              0x08004191   Thumb Code   140  stm32f1xx_hal_uart.o(i.UART_WaitOnFlagUntilTimeout)
-    i.USART1_IRQHandler                      0x0800421c   Section        0  stm32f1xx_it.o(i.USART1_IRQHandler)
-    i.USART2_IRQHandler                      0x0800422c   Section        0  stm32f1xx_it.o(i.USART2_IRQHandler)
-    i.USART3_IRQHandler                      0x0800423c   Section        0  stm32f1xx_it.o(i.USART3_IRQHandler)
-    i.UpdateVisionDebugGlobals               0x08004274   Section        0  main.o(i.UpdateVisionDebugGlobals)
-    UpdateVisionDebugGlobals                 0x08004275   Thumb Code    98  main.o(i.UpdateVisionDebugGlobals)
-    i.UsageFault_Handler                     0x08004314   Section        0  stm32f1xx_it.o(i.UsageFault_Handler)
-    i.Usart_SendAll                          0x08004318   Section        0  user_uart.o(i.Usart_SendAll)
-    i.User_Uart_Init                         0x08004340   Section        0  user_uart.o(i.User_Uart_Init)
-    i.__NVIC_GetPriorityGrouping             0x08004390   Section        0  stm32f1xx_hal_cortex.o(i.__NVIC_GetPriorityGrouping)
-    __NVIC_GetPriorityGrouping               0x08004391   Thumb Code    10  stm32f1xx_hal_cortex.o(i.__NVIC_GetPriorityGrouping)
-    i.__NVIC_SetPriority                     0x080043a0   Section        0  stm32f1xx_hal_cortex.o(i.__NVIC_SetPriority)
-    __NVIC_SetPriority                       0x080043a1   Thumb Code    32  stm32f1xx_hal_cortex.o(i.__NVIC_SetPriority)
-    i.__aeabi_errno_addr                     0x080043c8   Section        0  errno.o(i.__aeabi_errno_addr)
-    i.__scatterload_copy                     0x080043d0   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x080043de   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x080043e0   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i.chassis_move_forward                   0x080043f0   Section        0  steping_motor.o(i.chassis_move_forward)
-    i.chassis_prepare                        0x08004484   Section        0  steping_motor.o(i.chassis_prepare)
-    i.chassis_set_motion_config              0x080044f8   Section        0  steping_motor.o(i.chassis_set_motion_config)
-    i.main                                   0x08004520   Section        0  main.o(i.main)
-    i.motor_enable                           0x08004568   Section        0  steping_motor.o(i.motor_enable)
-    i.motor_move_to_pulse_sync               0x080045b4   Section        0  steping_motor.o(i.motor_move_to_pulse_sync)
-    i.motor_reset_current_position           0x080045dc   Section        0  steping_motor.o(i.motor_reset_current_position)
-    i.motor_run_synchronous_motion           0x0800460c   Section        0  steping_motor.o(i.motor_run_synchronous_motion)
-    .constdata                               0x0800463c   Section      612  main.o(.constdata)
-    right_reset_pose                         0x0800463c   Data          16  main.o(.constdata)
-    right_high_flower_pose                   0x0800464c   Data          16  main.o(.constdata)
-    right_middle_flower_pose                 0x0800465c   Data          16  main.o(.constdata)
-    right_low_flower_pose                    0x0800466c   Data          16  main.o(.constdata)
-    left_reset_pose                          0x0800467c   Data          16  main.o(.constdata)
-    left_high_flower_pose                    0x0800468c   Data          16  main.o(.constdata)
-    left_middle_flower_pose                  0x0800469c   Data          16  main.o(.constdata)
-    left_low_flower_pose                     0x080046ac   Data          16  main.o(.constdata)
-    right_camera_high_pose                   0x080046bc   Data          16  main.o(.constdata)
-    right_camera_middle_pose                 0x080046cc   Data          16  main.o(.constdata)
-    right_camera_low_pose                    0x080046dc   Data          16  main.o(.constdata)
-    left_camera_high_pose                    0x080046ec   Data          16  main.o(.constdata)
-    left_camera_middle_pose                  0x080046fc   Data          16  main.o(.constdata)
-    left_camera_low_pose                     0x0800470c   Data          16  main.o(.constdata)
-    voice_male_data                          0x0800471c   Data          10  main.o(.constdata)
-    voice_female_data                        0x08004726   Data          10  main.o(.constdata)
-    area_b_forward_center_pollinate_pose     0x08004730   Data          16  main.o(.constdata)
-    area_b_forward_center_look_pose          0x08004740   Data          16  main.o(.constdata)
-    area_b_forward_left_look_pose            0x08004750   Data          16  main.o(.constdata)
-    area_b_forward_right_look_pose           0x08004760   Data          16  main.o(.constdata)
-    area_b_forward_left_pollinate_pose       0x08004770   Data          16  main.o(.constdata)
-    area_b_forward_right_pollinate_pose      0x08004780   Data          16  main.o(.constdata)
-    area_b_reverse_center_pollinate_pose     0x08004790   Data          16  main.o(.constdata)
-    area_b_reverse_center_look_pose          0x080047a0   Data          16  main.o(.constdata)
-    area_b_reverse_left_look_pose            0x080047b0   Data          16  main.o(.constdata)
-    area_b_reverse_right_look_pose           0x080047c0   Data          16  main.o(.constdata)
-    area_b_reverse_left_pollinate_pose       0x080047d0   Data          16  main.o(.constdata)
-    area_b_reverse_right_pollinate_pose      0x080047e0   Data          16  main.o(.constdata)
-    area_b_travel_pose                       0x080047f0   Data          16  main.o(.constdata)
-    area_b_forward_gender_order              0x08004800   Data           3  main.o(.constdata)
-    area_b_reverse_gender_order              0x08004803   Data           3  main.o(.constdata)
-    area_c_gender_order                      0x08004806   Data           9  main.o(.constdata)
-    area_c_reset_pose                        0x08004810   Data          16  main.o(.constdata)
-    area_c_look_pose                         0x08004820   Data          16  main.o(.constdata)
-    area_c_pollinate_pose                    0x08004830   Data          16  main.o(.constdata)
-    area_c_pullback_pose                     0x08004840   Data          16  main.o(.constdata)
-    area_a_flower_gender                     0x08004850   Data          18  main.o(.constdata)
-    area_a_car_config                        0x08004864   Data          24  main.o(.constdata)
-    .constdata                               0x080048a0   Section       18  stm32f1xx_hal_rcc.o(.constdata)
-    aPLLMULFactorTable                       0x080048a0   Data          16  stm32f1xx_hal_rcc.o(.constdata)
-    aPredivFactorTable                       0x080048b0   Data           2  stm32f1xx_hal_rcc.o(.constdata)
-    .constdata                               0x080048b2   Section       24  system_stm32f1xx.o(.constdata)
-    .constdata                               0x080048cc   Section      360  fashion_star_uart_servo.o(.constdata)
-    .constdata                               0x08004a34   Section      129  ctype_o.o(.constdata)
-    .constdata                               0x08004ab8   Section        4  ctype_o.o(.constdata)
-    table                                    0x08004ab8   Data           4  ctype_o.o(.constdata)
+    MoveArmToAreaCPullbackPose               0x08002a45   Thumb Code   216  main.o(i.MoveArmToAreaCPullbackPose)
+    i.MoveArmToAreaCResetPose                0x08002b40   Section        0  main.o(i.MoveArmToAreaCResetPose)
+    MoveArmToAreaCResetPose                  0x08002b41   Thumb Code   272  main.o(i.MoveArmToAreaCResetPose)
+    i.MoveArmToPollinatePose                 0x08002c74   Section        0  main.o(i.MoveArmToPollinatePose)
+    MoveArmToPollinatePose                   0x08002c75   Thumb Code   430  main.o(i.MoveArmToPollinatePose)
+    i.MoveArmToPose                          0x08002e4c   Section        0  main.o(i.MoveArmToPose)
+    MoveArmToPose                            0x08002e4d   Thumb Code  1060  main.o(i.MoveArmToPose)
+    i.NMI_Handler                            0x08003270   Section        0  stm32f1xx_it.o(i.NMI_Handler)
+    i.NormalizeServoTargetNearCurrent        0x08003274   Section        0  main.o(i.NormalizeServoTargetNearCurrent)
+    NormalizeServoTargetNearCurrent          0x08003275   Thumb Code    76  main.o(i.NormalizeServoTargetNearCurrent)
+    i.ParseCameraPacket                      0x080032cc   Section        0  main.o(i.ParseCameraPacket)
+    ParseCameraPacket                        0x080032cd   Thumb Code   194  main.o(i.ParseCameraPacket)
+    i.ParseCameraPacketTextIfReady           0x080033bc   Section        0  main.o(i.ParseCameraPacketTextIfReady)
+    ParseCameraPacketTextIfReady             0x080033bd   Thumb Code    60  main.o(i.ParseCameraPacketTextIfReady)
+    i.PendSV_Handler                         0x08003404   Section        0  stm32f1xx_it.o(i.PendSV_Handler)
+    i.PlayVoiceMessage                       0x08003408   Section        0  main.o(i.PlayVoiceMessage)
+    PlayVoiceMessage                         0x08003409   Thumb Code    28  main.o(i.PlayVoiceMessage)
+    i.RCC_Delay                              0x08003428   Section        0  stm32f1xx_hal_rcc.o(i.RCC_Delay)
+    RCC_Delay                                0x08003429   Thumb Code    36  stm32f1xx_hal_rcc.o(i.RCC_Delay)
+    i.RefreshPollinateCompDebugStream        0x08003450   Section        0  main.o(i.RefreshPollinateCompDebugStream)
+    RefreshPollinateCompDebugStream          0x08003451   Thumb Code   258  main.o(i.RefreshPollinateCompDebugStream)
+    i.RingBuffer_GetByteFree                 0x08003574   Section        0  ring_buffer.o(i.RingBuffer_GetByteFree)
+    i.RingBuffer_GetByteUsed                 0x0800358c   Section        0  ring_buffer.o(i.RingBuffer_GetByteUsed)
+    i.RingBuffer_GetCapacity                 0x080035ae   Section        0  ring_buffer.o(i.RingBuffer_GetCapacity)
+    i.RingBuffer_GetChecksum                 0x080035b8   Section        0  ring_buffer.o(i.RingBuffer_GetChecksum)
+    i.RingBuffer_GetValueByIndex             0x080035f0   Section        0  ring_buffer.o(i.RingBuffer_GetValueByIndex)
+    i.RingBuffer_Init                        0x0800361c   Section        0  ring_buffer.o(i.RingBuffer_Init)
+    i.RingBuffer_IsEmpty                     0x08003642   Section        0  ring_buffer.o(i.RingBuffer_IsEmpty)
+    i.RingBuffer_IsFull                      0x08003660   Section        0  ring_buffer.o(i.RingBuffer_IsFull)
+    i.RingBuffer_PeekByte                    0x08003674   Section        0  ring_buffer.o(i.RingBuffer_PeekByte)
+    i.RingBuffer_PeekUShort                  0x080036a0   Section        0  ring_buffer.o(i.RingBuffer_PeekUShort)
+    i.RingBuffer_Pop                         0x080036e0   Section        0  ring_buffer.o(i.RingBuffer_Pop)
+    i.RingBuffer_Push                        0x08003712   Section        0  ring_buffer.o(i.RingBuffer_Push)
+    i.RingBuffer_ReadByte                    0x0800373c   Section        0  ring_buffer.o(i.RingBuffer_ReadByte)
+    i.RingBuffer_ReadByteArray               0x08003748   Section        0  ring_buffer.o(i.RingBuffer_ReadByteArray)
+    i.RingBuffer_ReadUShort                  0x08003766   Section        0  ring_buffer.o(i.RingBuffer_ReadUShort)
+    i.RingBuffer_WriteByte                   0x0800377c   Section        0  ring_buffer.o(i.RingBuffer_WriteByte)
+    i.RingBuffer_WriteByteArray              0x0800378c   Section        0  ring_buffer.o(i.RingBuffer_WriteByteArray)
+    i.RingBuffer_WriteLong                   0x080037aa   Section        0  ring_buffer.o(i.RingBuffer_WriteLong)
+    i.RingBuffer_WriteShort                  0x080037bc   Section        0  ring_buffer.o(i.RingBuffer_WriteShort)
+    i.RingBuffer_WriteUShort                 0x080037ce   Section        0  ring_buffer.o(i.RingBuffer_WriteUShort)
+    i.RunAreaCSingleFlowerDebug              0x080037e0   Section        0  main.o(i.RunAreaCSingleFlowerDebug)
+    RunAreaCSingleFlowerDebug                0x080037e1   Thumb Code   138  main.o(i.RunAreaCSingleFlowerDebug)
+    i.RunProgramByMode                       0x08003888   Section        0  main.o(i.RunProgramByMode)
+    RunProgramByMode                         0x08003889   Thumb Code    44  main.o(i.RunProgramByMode)
+    i.SVC_Handler                            0x080038b8   Section        0  stm32f1xx_it.o(i.SVC_Handler)
+    i.ServiceBackgroundTasks                 0x080038ba   Section        0  main.o(i.ServiceBackgroundTasks)
+    ServiceBackgroundTasks                   0x080038bb   Thumb Code     8  main.o(i.ServiceBackgroundTasks)
+    i.ShouldDelayServo4ForAreaBReverseEntry  0x080038c4   Section        0  main.o(i.ShouldDelayServo4ForAreaBReverseEntry)
+    ShouldDelayServo4ForAreaBReverseEntry    0x080038c5   Thumb Code   110  main.o(i.ShouldDelayServo4ForAreaBReverseEntry)
+    i.ShouldUseAreaARetractSafeOrder         0x08003964   Section        0  main.o(i.ShouldUseAreaARetractSafeOrder)
+    ShouldUseAreaARetractSafeOrder           0x08003965   Thumb Code   170  main.o(i.ShouldUseAreaARetractSafeOrder)
+    i.ShouldUseAreaBReverseSafeTurnPose      0x08003a34   Section        0  main.o(i.ShouldUseAreaBReverseSafeTurnPose)
+    ShouldUseAreaBReverseSafeTurnPose        0x08003a35   Thumb Code    78  main.o(i.ShouldUseAreaBReverseSafeTurnPose)
+    i.StartCameraUartReceive                 0x08003aac   Section        0  main.o(i.StartCameraUartReceive)
+    StartCameraUartReceive                   0x08003aad   Thumb Code    52  main.o(i.StartCameraUartReceive)
+    i.SysTick_Handler                        0x08003afc   Section        0  stm32f1xx_it.o(i.SysTick_Handler)
+    i.SystemClock_Config                     0x08003b04   Section        0  main.o(i.SystemClock_Config)
+    i.SystemInit                             0x08003b6a   Section        0  system_stm32f1xx.o(i.SystemInit)
+    i.UART_DMAAbortOnError                   0x08003b6c   Section        0  stm32f1xx_hal_uart.o(i.UART_DMAAbortOnError)
+    UART_DMAAbortOnError                     0x08003b6d   Thumb Code    20  stm32f1xx_hal_uart.o(i.UART_DMAAbortOnError)
+    i.UART_DMAError                          0x08003b80   Section        0  stm32f1xx_hal_uart.o(i.UART_DMAError)
+    UART_DMAError                            0x08003b81   Thumb Code    80  stm32f1xx_hal_uart.o(i.UART_DMAError)
+    i.UART_DMAReceiveCplt                    0x08003bd0   Section        0  stm32f1xx_hal_uart.o(i.UART_DMAReceiveCplt)
+    UART_DMAReceiveCplt                      0x08003bd1   Thumb Code   180  stm32f1xx_hal_uart.o(i.UART_DMAReceiveCplt)
+    i.UART_DMARxHalfCplt                     0x08003c84   Section        0  stm32f1xx_hal_uart.o(i.UART_DMARxHalfCplt)
+    UART_DMARxHalfCplt                       0x08003c85   Thumb Code    36  stm32f1xx_hal_uart.o(i.UART_DMARxHalfCplt)
+    i.UART_EndRxTransfer                     0x08003ca8   Section        0  stm32f1xx_hal_uart.o(i.UART_EndRxTransfer)
+    UART_EndRxTransfer                       0x08003ca9   Thumb Code   108  stm32f1xx_hal_uart.o(i.UART_EndRxTransfer)
+    i.UART_EndTransmit_IT                    0x08003d14   Section        0  stm32f1xx_hal_uart.o(i.UART_EndTransmit_IT)
+    UART_EndTransmit_IT                      0x08003d15   Thumb Code    32  stm32f1xx_hal_uart.o(i.UART_EndTransmit_IT)
+    i.UART_EndTxTransfer                     0x08003d34   Section        0  stm32f1xx_hal_uart.o(i.UART_EndTxTransfer)
+    UART_EndTxTransfer                       0x08003d35   Thumb Code    38  stm32f1xx_hal_uart.o(i.UART_EndTxTransfer)
+    i.UART_Receive_IT                        0x08003d5a   Section        0  stm32f1xx_hal_uart.o(i.UART_Receive_IT)
+    UART_Receive_IT                          0x08003d5b   Thumb Code   252  stm32f1xx_hal_uart.o(i.UART_Receive_IT)
+    i.UART_SetConfig                         0x08003e58   Section        0  stm32f1xx_hal_uart.o(i.UART_SetConfig)
+    UART_SetConfig                           0x08003e59   Thumb Code   248  stm32f1xx_hal_uart.o(i.UART_SetConfig)
+    i.UART_Start_Receive_DMA                 0x08003f54   Section        0  stm32f1xx_hal_uart.o(i.UART_Start_Receive_DMA)
+    i.UART_Start_Receive_IT                  0x0800401c   Section        0  stm32f1xx_hal_uart.o(i.UART_Start_Receive_IT)
+    i.UART_Transmit_IT                       0x0800405c   Section        0  stm32f1xx_hal_uart.o(i.UART_Transmit_IT)
+    UART_Transmit_IT                         0x0800405d   Thumb Code    96  stm32f1xx_hal_uart.o(i.UART_Transmit_IT)
+    i.UART_WaitOnFlagUntilTimeout            0x080040bc   Section        0  stm32f1xx_hal_uart.o(i.UART_WaitOnFlagUntilTimeout)
+    UART_WaitOnFlagUntilTimeout              0x080040bd   Thumb Code   140  stm32f1xx_hal_uart.o(i.UART_WaitOnFlagUntilTimeout)
+    i.USART1_IRQHandler                      0x08004148   Section        0  stm32f1xx_it.o(i.USART1_IRQHandler)
+    i.USART2_IRQHandler                      0x08004158   Section        0  stm32f1xx_it.o(i.USART2_IRQHandler)
+    i.USART3_IRQHandler                      0x08004168   Section        0  stm32f1xx_it.o(i.USART3_IRQHandler)
+    i.UpdateVisionDebugGlobals               0x080041a0   Section        0  main.o(i.UpdateVisionDebugGlobals)
+    UpdateVisionDebugGlobals                 0x080041a1   Thumb Code    98  main.o(i.UpdateVisionDebugGlobals)
+    i.UsageFault_Handler                     0x08004240   Section        0  stm32f1xx_it.o(i.UsageFault_Handler)
+    i.Usart_SendAll                          0x08004244   Section        0  user_uart.o(i.Usart_SendAll)
+    i.User_Uart_Init                         0x0800426c   Section        0  user_uart.o(i.User_Uart_Init)
+    i.__NVIC_GetPriorityGrouping             0x080042bc   Section        0  stm32f1xx_hal_cortex.o(i.__NVIC_GetPriorityGrouping)
+    __NVIC_GetPriorityGrouping               0x080042bd   Thumb Code    10  stm32f1xx_hal_cortex.o(i.__NVIC_GetPriorityGrouping)
+    i.__NVIC_SetPriority                     0x080042cc   Section        0  stm32f1xx_hal_cortex.o(i.__NVIC_SetPriority)
+    __NVIC_SetPriority                       0x080042cd   Thumb Code    32  stm32f1xx_hal_cortex.o(i.__NVIC_SetPriority)
+    i.__aeabi_errno_addr                     0x080042f4   Section        0  errno.o(i.__aeabi_errno_addr)
+    i.__scatterload_copy                     0x080042fc   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x0800430a   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x0800430c   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i.chassis_prepare                        0x0800431a   Section        0  steping_motor.o(i.chassis_prepare)
+    i.chassis_set_motion_config              0x08004390   Section        0  steping_motor.o(i.chassis_set_motion_config)
+    i.main                                   0x080043b8   Section        0  main.o(i.main)
+    i.motor_enable                           0x08004400   Section        0  steping_motor.o(i.motor_enable)
+    i.motor_reset_current_position           0x0800444c   Section        0  steping_motor.o(i.motor_reset_current_position)
+    .constdata                               0x0800447c   Section      612  main.o(.constdata)
+    right_reset_pose                         0x0800447c   Data          16  main.o(.constdata)
+    right_high_flower_pose                   0x0800448c   Data          16  main.o(.constdata)
+    right_middle_flower_pose                 0x0800449c   Data          16  main.o(.constdata)
+    right_low_flower_pose                    0x080044ac   Data          16  main.o(.constdata)
+    left_reset_pose                          0x080044bc   Data          16  main.o(.constdata)
+    left_high_flower_pose                    0x080044cc   Data          16  main.o(.constdata)
+    left_middle_flower_pose                  0x080044dc   Data          16  main.o(.constdata)
+    left_low_flower_pose                     0x080044ec   Data          16  main.o(.constdata)
+    right_camera_high_pose                   0x080044fc   Data          16  main.o(.constdata)
+    right_camera_middle_pose                 0x0800450c   Data          16  main.o(.constdata)
+    right_camera_low_pose                    0x0800451c   Data          16  main.o(.constdata)
+    left_camera_high_pose                    0x0800452c   Data          16  main.o(.constdata)
+    left_camera_middle_pose                  0x0800453c   Data          16  main.o(.constdata)
+    left_camera_low_pose                     0x0800454c   Data          16  main.o(.constdata)
+    voice_male_data                          0x0800455c   Data          10  main.o(.constdata)
+    voice_female_data                        0x08004566   Data          10  main.o(.constdata)
+    area_b_forward_center_pollinate_pose     0x08004570   Data          16  main.o(.constdata)
+    area_b_forward_center_look_pose          0x08004580   Data          16  main.o(.constdata)
+    area_b_forward_left_look_pose            0x08004590   Data          16  main.o(.constdata)
+    area_b_forward_right_look_pose           0x080045a0   Data          16  main.o(.constdata)
+    area_b_forward_left_pollinate_pose       0x080045b0   Data          16  main.o(.constdata)
+    area_b_forward_right_pollinate_pose      0x080045c0   Data          16  main.o(.constdata)
+    area_b_reverse_center_pollinate_pose     0x080045d0   Data          16  main.o(.constdata)
+    area_b_reverse_center_look_pose          0x080045e0   Data          16  main.o(.constdata)
+    area_b_reverse_left_look_pose            0x080045f0   Data          16  main.o(.constdata)
+    area_b_reverse_right_look_pose           0x08004600   Data          16  main.o(.constdata)
+    area_b_reverse_left_pollinate_pose       0x08004610   Data          16  main.o(.constdata)
+    area_b_reverse_right_pollinate_pose      0x08004620   Data          16  main.o(.constdata)
+    area_b_travel_pose                       0x08004630   Data          16  main.o(.constdata)
+    area_b_forward_gender_order              0x08004640   Data           3  main.o(.constdata)
+    area_b_reverse_gender_order              0x08004643   Data           3  main.o(.constdata)
+    area_c_gender_order                      0x08004646   Data           9  main.o(.constdata)
+    area_c_reset_pose                        0x08004650   Data          16  main.o(.constdata)
+    area_c_look_pose                         0x08004660   Data          16  main.o(.constdata)
+    area_c_pollinate_pose                    0x08004670   Data          16  main.o(.constdata)
+    area_c_pullback_pose                     0x08004680   Data          16  main.o(.constdata)
+    area_a_flower_gender                     0x08004690   Data          18  main.o(.constdata)
+    area_a_car_config                        0x080046a4   Data          24  main.o(.constdata)
+    .constdata                               0x080046e0   Section       18  stm32f1xx_hal_rcc.o(.constdata)
+    aPLLMULFactorTable                       0x080046e0   Data          16  stm32f1xx_hal_rcc.o(.constdata)
+    aPredivFactorTable                       0x080046f0   Data           2  stm32f1xx_hal_rcc.o(.constdata)
+    .constdata                               0x080046f2   Section       24  system_stm32f1xx.o(.constdata)
+    .constdata                               0x0800470c   Section      360  fashion_star_uart_servo.o(.constdata)
+    .constdata                               0x08004874   Section      129  ctype_o.o(.constdata)
+    .constdata                               0x080048f8   Section        4  ctype_o.o(.constdata)
+    table                                    0x080048f8   Data           4  ctype_o.o(.constdata)
     .data                                    0x20000000   Section      156  main.o(.data)
     arm_pose_initialized                     0x20000000   Data           1  main.o(.data)
     current_servo1_angle                     0x20000004   Data           4  main.o(.data)
@@ -2725,58 +2746,55 @@ Image Symbol Table
     MX_USART2_UART_Init                      0x080029d1   Thumb Code    46  usart.o(i.MX_USART2_UART_Init)
     MX_USART3_UART_Init                      0x08002a09   Thumb Code    46  usart.o(i.MX_USART3_UART_Init)
     MemManage_Handler                        0x08002a41   Thumb Code     4  stm32f1xx_it.o(i.MemManage_Handler)
-    NMI_Handler                              0x08003279   Thumb Code     4  stm32f1xx_it.o(i.NMI_Handler)
-    PendSV_Handler                           0x0800340d   Thumb Code     2  stm32f1xx_it.o(i.PendSV_Handler)
-    RingBuffer_GetByteFree                   0x0800357d   Thumb Code    24  ring_buffer.o(i.RingBuffer_GetByteFree)
-    RingBuffer_GetByteUsed                   0x08003595   Thumb Code    34  ring_buffer.o(i.RingBuffer_GetByteUsed)
-    RingBuffer_GetCapacity                   0x080035b7   Thumb Code    10  ring_buffer.o(i.RingBuffer_GetCapacity)
-    RingBuffer_GetChecksum                   0x080035c1   Thumb Code    56  ring_buffer.o(i.RingBuffer_GetChecksum)
-    RingBuffer_GetValueByIndex               0x080035f9   Thumb Code    44  ring_buffer.o(i.RingBuffer_GetValueByIndex)
-    RingBuffer_Init                          0x08003625   Thumb Code    38  ring_buffer.o(i.RingBuffer_Init)
-    RingBuffer_IsEmpty                       0x0800364b   Thumb Code    30  ring_buffer.o(i.RingBuffer_IsEmpty)
-    RingBuffer_IsFull                        0x08003669   Thumb Code    20  ring_buffer.o(i.RingBuffer_IsFull)
-    RingBuffer_PeekByte                      0x0800367d   Thumb Code    44  ring_buffer.o(i.RingBuffer_PeekByte)
-    RingBuffer_PeekUShort                    0x080036a9   Thumb Code    64  ring_buffer.o(i.RingBuffer_PeekUShort)
-    RingBuffer_Pop                           0x080036e9   Thumb Code    50  ring_buffer.o(i.RingBuffer_Pop)
-    RingBuffer_Push                          0x0800371b   Thumb Code    42  ring_buffer.o(i.RingBuffer_Push)
-    RingBuffer_ReadByte                      0x08003745   Thumb Code    12  ring_buffer.o(i.RingBuffer_ReadByte)
-    RingBuffer_ReadByteArray                 0x08003751   Thumb Code    30  ring_buffer.o(i.RingBuffer_ReadByteArray)
-    RingBuffer_ReadUShort                    0x0800376f   Thumb Code    22  ring_buffer.o(i.RingBuffer_ReadUShort)
-    RingBuffer_WriteByte                     0x08003785   Thumb Code    16  ring_buffer.o(i.RingBuffer_WriteByte)
-    RingBuffer_WriteByteArray                0x08003795   Thumb Code    30  ring_buffer.o(i.RingBuffer_WriteByteArray)
-    RingBuffer_WriteLong                     0x080037b3   Thumb Code    18  ring_buffer.o(i.RingBuffer_WriteLong)
-    RingBuffer_WriteShort                    0x080037c5   Thumb Code    18  ring_buffer.o(i.RingBuffer_WriteShort)
-    RingBuffer_WriteUShort                   0x080037d7   Thumb Code    18  ring_buffer.o(i.RingBuffer_WriteUShort)
-    SVC_Handler                              0x080038f5   Thumb Code     2  stm32f1xx_it.o(i.SVC_Handler)
-    SysTick_Handler                          0x08003bd1   Thumb Code     8  stm32f1xx_it.o(i.SysTick_Handler)
-    SystemClock_Config                       0x08003bd9   Thumb Code   102  main.o(i.SystemClock_Config)
-    SystemInit                               0x08003c3f   Thumb Code     2  system_stm32f1xx.o(i.SystemInit)
-    UART_Start_Receive_DMA                   0x08004029   Thumb Code   186  stm32f1xx_hal_uart.o(i.UART_Start_Receive_DMA)
-    UART_Start_Receive_IT                    0x080040f1   Thumb Code    64  stm32f1xx_hal_uart.o(i.UART_Start_Receive_IT)
-    USART1_IRQHandler                        0x0800421d   Thumb Code    10  stm32f1xx_it.o(i.USART1_IRQHandler)
-    USART2_IRQHandler                        0x0800422d   Thumb Code    10  stm32f1xx_it.o(i.USART2_IRQHandler)
-    USART3_IRQHandler                        0x0800423d   Thumb Code    52  stm32f1xx_it.o(i.USART3_IRQHandler)
-    UsageFault_Handler                       0x08004315   Thumb Code     4  stm32f1xx_it.o(i.UsageFault_Handler)
-    Usart_SendAll                            0x08004319   Thumb Code    38  user_uart.o(i.Usart_SendAll)
-    User_Uart_Init                           0x08004341   Thumb Code    54  user_uart.o(i.User_Uart_Init)
-    __aeabi_errno_addr                       0x080043c9   Thumb Code     4  errno.o(i.__aeabi_errno_addr)
-    __rt_errno_addr                          0x080043c9   Thumb Code     0  errno.o(i.__aeabi_errno_addr)
-    __scatterload_copy                       0x080043d1   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x080043df   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x080043e1   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    chassis_move_forward                     0x080043f1   Thumb Code   142  steping_motor.o(i.chassis_move_forward)
-    chassis_prepare                          0x08004485   Thumb Code   116  steping_motor.o(i.chassis_prepare)
-    chassis_set_motion_config                0x080044f9   Thumb Code    34  steping_motor.o(i.chassis_set_motion_config)
-    main                                     0x08004521   Thumb Code    66  main.o(i.main)
-    motor_enable                             0x08004569   Thumb Code    70  steping_motor.o(i.motor_enable)
-    motor_move_to_pulse_sync                 0x080045b5   Thumb Code    40  steping_motor.o(i.motor_move_to_pulse_sync)
-    motor_reset_current_position             0x080045dd   Thumb Code    42  steping_motor.o(i.motor_reset_current_position)
-    motor_run_synchronous_motion             0x0800460d   Thumb Code    42  steping_motor.o(i.motor_run_synchronous_motion)
-    AHBPrescTable                            0x080048b2   Data          16  system_stm32f1xx.o(.constdata)
-    APBPrescTable                            0x080048c2   Data           8  system_stm32f1xx.o(.constdata)
-    __ctype_table                            0x08004a34   Data         129  ctype_o.o(.constdata)
-    Region$$Table$$Base                      0x08004abc   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08004adc   Number         0  anon$$obj.o(Region$$Table)
+    NMI_Handler                              0x08003271   Thumb Code     4  stm32f1xx_it.o(i.NMI_Handler)
+    PendSV_Handler                           0x08003405   Thumb Code     2  stm32f1xx_it.o(i.PendSV_Handler)
+    RingBuffer_GetByteFree                   0x08003575   Thumb Code    24  ring_buffer.o(i.RingBuffer_GetByteFree)
+    RingBuffer_GetByteUsed                   0x0800358d   Thumb Code    34  ring_buffer.o(i.RingBuffer_GetByteUsed)
+    RingBuffer_GetCapacity                   0x080035af   Thumb Code    10  ring_buffer.o(i.RingBuffer_GetCapacity)
+    RingBuffer_GetChecksum                   0x080035b9   Thumb Code    56  ring_buffer.o(i.RingBuffer_GetChecksum)
+    RingBuffer_GetValueByIndex               0x080035f1   Thumb Code    44  ring_buffer.o(i.RingBuffer_GetValueByIndex)
+    RingBuffer_Init                          0x0800361d   Thumb Code    38  ring_buffer.o(i.RingBuffer_Init)
+    RingBuffer_IsEmpty                       0x08003643   Thumb Code    30  ring_buffer.o(i.RingBuffer_IsEmpty)
+    RingBuffer_IsFull                        0x08003661   Thumb Code    20  ring_buffer.o(i.RingBuffer_IsFull)
+    RingBuffer_PeekByte                      0x08003675   Thumb Code    44  ring_buffer.o(i.RingBuffer_PeekByte)
+    RingBuffer_PeekUShort                    0x080036a1   Thumb Code    64  ring_buffer.o(i.RingBuffer_PeekUShort)
+    RingBuffer_Pop                           0x080036e1   Thumb Code    50  ring_buffer.o(i.RingBuffer_Pop)
+    RingBuffer_Push                          0x08003713   Thumb Code    42  ring_buffer.o(i.RingBuffer_Push)
+    RingBuffer_ReadByte                      0x0800373d   Thumb Code    12  ring_buffer.o(i.RingBuffer_ReadByte)
+    RingBuffer_ReadByteArray                 0x08003749   Thumb Code    30  ring_buffer.o(i.RingBuffer_ReadByteArray)
+    RingBuffer_ReadUShort                    0x08003767   Thumb Code    22  ring_buffer.o(i.RingBuffer_ReadUShort)
+    RingBuffer_WriteByte                     0x0800377d   Thumb Code    16  ring_buffer.o(i.RingBuffer_WriteByte)
+    RingBuffer_WriteByteArray                0x0800378d   Thumb Code    30  ring_buffer.o(i.RingBuffer_WriteByteArray)
+    RingBuffer_WriteLong                     0x080037ab   Thumb Code    18  ring_buffer.o(i.RingBuffer_WriteLong)
+    RingBuffer_WriteShort                    0x080037bd   Thumb Code    18  ring_buffer.o(i.RingBuffer_WriteShort)
+    RingBuffer_WriteUShort                   0x080037cf   Thumb Code    18  ring_buffer.o(i.RingBuffer_WriteUShort)
+    SVC_Handler                              0x080038b9   Thumb Code     2  stm32f1xx_it.o(i.SVC_Handler)
+    SysTick_Handler                          0x08003afd   Thumb Code     8  stm32f1xx_it.o(i.SysTick_Handler)
+    SystemClock_Config                       0x08003b05   Thumb Code   102  main.o(i.SystemClock_Config)
+    SystemInit                               0x08003b6b   Thumb Code     2  system_stm32f1xx.o(i.SystemInit)
+    UART_Start_Receive_DMA                   0x08003f55   Thumb Code   186  stm32f1xx_hal_uart.o(i.UART_Start_Receive_DMA)
+    UART_Start_Receive_IT                    0x0800401d   Thumb Code    64  stm32f1xx_hal_uart.o(i.UART_Start_Receive_IT)
+    USART1_IRQHandler                        0x08004149   Thumb Code    10  stm32f1xx_it.o(i.USART1_IRQHandler)
+    USART2_IRQHandler                        0x08004159   Thumb Code    10  stm32f1xx_it.o(i.USART2_IRQHandler)
+    USART3_IRQHandler                        0x08004169   Thumb Code    52  stm32f1xx_it.o(i.USART3_IRQHandler)
+    UsageFault_Handler                       0x08004241   Thumb Code     4  stm32f1xx_it.o(i.UsageFault_Handler)
+    Usart_SendAll                            0x08004245   Thumb Code    38  user_uart.o(i.Usart_SendAll)
+    User_Uart_Init                           0x0800426d   Thumb Code    54  user_uart.o(i.User_Uart_Init)
+    __aeabi_errno_addr                       0x080042f5   Thumb Code     4  errno.o(i.__aeabi_errno_addr)
+    __rt_errno_addr                          0x080042f5   Thumb Code     0  errno.o(i.__aeabi_errno_addr)
+    __scatterload_copy                       0x080042fd   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x0800430b   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x0800430d   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    chassis_prepare                          0x0800431b   Thumb Code   116  steping_motor.o(i.chassis_prepare)
+    chassis_set_motion_config                0x08004391   Thumb Code    34  steping_motor.o(i.chassis_set_motion_config)
+    main                                     0x080043b9   Thumb Code    66  main.o(i.main)
+    motor_enable                             0x08004401   Thumb Code    70  steping_motor.o(i.motor_enable)
+    motor_reset_current_position             0x0800444d   Thumb Code    42  steping_motor.o(i.motor_reset_current_position)
+    AHBPrescTable                            0x080046f2   Data          16  system_stm32f1xx.o(.constdata)
+    APBPrescTable                            0x08004702   Data           8  system_stm32f1xx.o(.constdata)
+    __ctype_table                            0x08004874   Data         129  ctype_o.o(.constdata)
+    Region$$Table$$Base                      0x080048fc   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0800491c   Number         0  anon$$obj.o(Region$$Table)
     camera_packet_count                      0x2000001c   Data           4  main.o(.data)
     camera_male_x                            0x20000020   Data           4  main.o(.data)
     camera_male_y                            0x20000024   Data           4  main.o(.data)
@@ -2838,238 +2856,234 @@ Memory Map of the image
 
   Image Entry point : 0x080000ed
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00004b9c, Max: 0x00010000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000049dc, Max: 0x00010000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00004adc, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x0000491c, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000000ec   Data   RO            3    RESET               startup_stm32f103xb.o
-    0x080000ec   0x080000ec   0x00000000   Code   RO         3574  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x080000ec   0x080000ec   0x00000004   Code   RO         3950    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x080000f0   0x080000f0   0x00000004   Code   RO         3953    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x080000f4   0x080000f4   0x00000000   Code   RO         3955    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x080000f4   0x080000f4   0x00000000   Code   RO         3957    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x080000f4   0x080000f4   0x00000008   Code   RO         3958    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x080000fc   0x080000fc   0x00000004   Code   RO         3965    .ARM.Collect$$$$0000000E  mc_w.l(entry12b.o)
-    0x08000100   0x08000100   0x00000000   Code   RO         3960    .ARM.Collect$$$$0000000F  mc_w.l(entry10a.o)
-    0x08000100   0x08000100   0x00000000   Code   RO         3962    .ARM.Collect$$$$00000011  mc_w.l(entry11a.o)
-    0x08000100   0x08000100   0x00000004   Code   RO         3951    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x080000ec   0x080000ec   0x00000000   Code   RO         3584  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x080000ec   0x080000ec   0x00000004   Code   RO         3960    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x080000f0   0x080000f0   0x00000004   Code   RO         3963    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         3965    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         3967    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x080000f4   0x080000f4   0x00000008   Code   RO         3968    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x080000fc   0x080000fc   0x00000004   Code   RO         3975    .ARM.Collect$$$$0000000E  mc_w.l(entry12b.o)
+    0x08000100   0x08000100   0x00000000   Code   RO         3970    .ARM.Collect$$$$0000000F  mc_w.l(entry10a.o)
+    0x08000100   0x08000100   0x00000000   Code   RO         3972    .ARM.Collect$$$$00000011  mc_w.l(entry11a.o)
+    0x08000100   0x08000100   0x00000004   Code   RO         3961    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
     0x08000104   0x08000104   0x00000024   Code   RO            4    .text               startup_stm32f103xb.o
-    0x08000128   0x08000128   0x00000020   Code   RO         3577    .text               mc_w.l(llushr.o)
-    0x08000148   0x08000148   0x00000024   Code   RO         3579    .text               mc_w.l(memcpya.o)
-    0x0800016c   0x0800016c   0x00000024   Code   RO         3581    .text               mc_w.l(memseta.o)
-    0x08000190   0x08000190   0x00000018   Code   RO         3583    .text               mc_w.l(strncpy.o)
-    0x080001a8   0x080001a8   0x00000044   Code   RO         3585    .text               mc_w.l(strtok.o)
-    0x080001ec   0x080001ec   0x0000001a   Code   RO         3882    .text               mc_w.l(atoi.o)
-    0x08000206   0x08000206   0x000000b0   Code   RO         3884    .text               mf_w.l(fadd.o)
-    0x080002b6   0x080002b6   0x00000064   Code   RO         3886    .text               mf_w.l(fmul.o)
-    0x0800031a   0x0800031a   0x000000de   Code   RO         3892    .text               mf_w.l(ddiv.o)
-    0x080003f8   0x080003f8   0x00000022   Code   RO         3898    .text               mf_w.l(dflti.o)
-    0x0800041a   0x0800041a   0x00000032   Code   RO         3900    .text               mf_w.l(ffixi.o)
-    0x0800044c   0x0800044c   0x00000028   Code   RO         3902    .text               mf_w.l(ffixui.o)
-    0x08000474   0x08000474   0x00000038   Code   RO         3908    .text               mf_w.l(d2f.o)
-    0x080004ac   0x080004ac   0x00000014   Code   RO         3910    .text               mf_w.l(cfcmple.o)
-    0x080004c0   0x080004c0   0x00000014   Code   RO         3912    .text               mf_w.l(cfrcmple.o)
-    0x080004d4   0x080004d4   0x0000001e   Code   RO         3971    .text               mc_w.l(llshl.o)
-    0x080004f2   0x080004f2   0x00000070   Code   RO         3984    .text               mc_w.l(strtol.o)
-    0x08000562   0x08000562   0x00000000   Code   RO         3986    .text               mc_w.l(iusefp.o)
-    0x08000562   0x08000562   0x0000006e   Code   RO         3987    .text               mf_w.l(fepilogue.o)
-    0x080005d0   0x080005d0   0x000000ba   Code   RO         3995    .text               mf_w.l(depilogue.o)
+    0x08000128   0x08000128   0x00000020   Code   RO         3587    .text               mc_w.l(llushr.o)
+    0x08000148   0x08000148   0x00000024   Code   RO         3589    .text               mc_w.l(memcpya.o)
+    0x0800016c   0x0800016c   0x00000024   Code   RO         3591    .text               mc_w.l(memseta.o)
+    0x08000190   0x08000190   0x00000018   Code   RO         3593    .text               mc_w.l(strncpy.o)
+    0x080001a8   0x080001a8   0x00000044   Code   RO         3595    .text               mc_w.l(strtok.o)
+    0x080001ec   0x080001ec   0x0000001a   Code   RO         3892    .text               mc_w.l(atoi.o)
+    0x08000206   0x08000206   0x000000b0   Code   RO         3894    .text               mf_w.l(fadd.o)
+    0x080002b6   0x080002b6   0x00000064   Code   RO         3896    .text               mf_w.l(fmul.o)
+    0x0800031a   0x0800031a   0x000000de   Code   RO         3902    .text               mf_w.l(ddiv.o)
+    0x080003f8   0x080003f8   0x00000022   Code   RO         3908    .text               mf_w.l(dflti.o)
+    0x0800041a   0x0800041a   0x00000032   Code   RO         3910    .text               mf_w.l(ffixi.o)
+    0x0800044c   0x0800044c   0x00000028   Code   RO         3912    .text               mf_w.l(ffixui.o)
+    0x08000474   0x08000474   0x00000038   Code   RO         3918    .text               mf_w.l(d2f.o)
+    0x080004ac   0x080004ac   0x00000014   Code   RO         3920    .text               mf_w.l(cfcmple.o)
+    0x080004c0   0x080004c0   0x00000014   Code   RO         3922    .text               mf_w.l(cfrcmple.o)
+    0x080004d4   0x080004d4   0x0000001e   Code   RO         3981    .text               mc_w.l(llshl.o)
+    0x080004f2   0x080004f2   0x00000070   Code   RO         3994    .text               mc_w.l(strtol.o)
+    0x08000562   0x08000562   0x00000000   Code   RO         3996    .text               mc_w.l(iusefp.o)
+    0x08000562   0x08000562   0x0000006e   Code   RO         3997    .text               mf_w.l(fepilogue.o)
+    0x080005d0   0x080005d0   0x000000ba   Code   RO         4005    .text               mf_w.l(depilogue.o)
     0x0800068a   0x0800068a   0x00000002   PAD
-    0x0800068c   0x0800068c   0x00000024   Code   RO         4011    .text               mc_w.l(init.o)
-    0x080006b0   0x080006b0   0x00000008   Code   RO         4013    .text               mc_w.l(ctype_o.o)
-    0x080006b8   0x080006b8   0x0000009e   Code   RO         4041    .text               mc_w.l(_strtoul.o)
-    0x08000756   0x08000756   0x0000001c   Code   RO         4043    .text               mc_w.l(_chval.o)
+    0x0800068c   0x0800068c   0x00000024   Code   RO         4021    .text               mc_w.l(init.o)
+    0x080006b0   0x080006b0   0x00000008   Code   RO         4023    .text               mc_w.l(ctype_o.o)
+    0x080006b8   0x080006b8   0x0000009e   Code   RO         4051    .text               mc_w.l(_strtoul.o)
+    0x08000756   0x08000756   0x0000001c   Code   RO         4053    .text               mc_w.l(_chval.o)
     0x08000772   0x08000772   0x00000002   PAD
     0x08000774   0x08000774   0x0000006c   Code   RO           14    i.BuildCompensatedPollinatePose  main.o
-    0x080007e0   0x080007e0   0x00000004   Code   RO          632    i.BusFault_Handler  stm32f1xx_it.o
+    0x080007e0   0x080007e0   0x00000004   Code   RO          642    i.BusFault_Handler  stm32f1xx_it.o
     0x080007e4   0x080007e4   0x0000006c   Code   RO           15    i.CameraUart_IdleHandler  main.o
     0x08000850   0x08000850   0x0000001a   Code   RO           16    i.CameraUart_ProcessReceivedBytes  main.o
     0x0800086a   0x0800086a   0x00000002   PAD
     0x0800086c   0x0800086c   0x000000a8   Code   RO           17    i.CameraUart_RxByteHandler  main.o
-    0x08000914   0x08000914   0x00000010   Code   RO          633    i.DMA1_Channel3_IRQHandler  stm32f1xx_it.o
-    0x08000924   0x08000924   0x0000002c   Code   RO         1654    i.DMA_SetConfig     stm32f1xx_hal_dma.o
-    0x08000950   0x08000950   0x00000002   Code   RO          634    i.DebugMon_Handler  stm32f1xx_it.o
+    0x08000914   0x08000914   0x00000010   Code   RO          643    i.DMA1_Channel3_IRQHandler  stm32f1xx_it.o
+    0x08000924   0x08000924   0x0000002c   Code   RO         1664    i.DMA_SetConfig     stm32f1xx_hal_dma.o
+    0x08000950   0x08000950   0x00000002   Code   RO          644    i.DebugMon_Handler  stm32f1xx_it.o
     0x08000952   0x08000952   0x00000002   PAD
-    0x08000954   0x08000954   0x000001a0   Code   RO           21    i.DecideFlowerGenderWithVisionAreaB  main.o
-    0x08000af4   0x08000af4   0x0000002c   Code   RO           22    i.DelayWithBackground  main.o
-    0x08000b20   0x08000b20   0x00000006   Code   RO           23    i.Error_Handler     main.o
-    0x08000b26   0x08000b26   0x00000030   Code   RO         2883    i.FSUS_CalcChecksum  fashion_star_uart_servo.o
-    0x08000b56   0x08000b56   0x0000003e   Code   RO         2886    i.FSUS_IsValidResponsePackage  fashion_star_uart_servo.o
-    0x08000b94   0x08000b94   0x00000058   Code   RO         2887    i.FSUS_Package2RingBuffer  fashion_star_uart_servo.o
-    0x08000bec   0x08000bec   0x0000007c   Code   RO         2890    i.FSUS_QueryServoAngleMTurn  fashion_star_uart_servo.o
-    0x08000c68   0x08000c68   0x000000e0   Code   RO         2892    i.FSUS_RecvPackage  fashion_star_uart_servo.o
-    0x08000d48   0x08000d48   0x00000050   Code   RO         2895    i.FSUS_SendPackage_Common  fashion_star_uart_servo.o
-    0x08000d98   0x08000d98   0x000000e4   Code   RO         2904    i.FSUS_SetServoAngleMTurnByVelocity  fashion_star_uart_servo.o
-    0x08000e7c   0x08000e7c   0x0000005c   Code   RO           24    i.FillVisionDebugInfo  main.o
-    0x08000ed8   0x08000ed8   0x00000018   Code   RO           25    i.GetAbsoluteFloat  main.o
-    0x08000ef0   0x08000ef0   0x0000003a   Code   RO           27    i.GetCameraFrameStateSnapshot  main.o
+    0x08000954   0x08000954   0x000001a0   Code   RO           22    i.DecideFlowerGenderWithVisionAreaB  main.o
+    0x08000af4   0x08000af4   0x0000002c   Code   RO           23    i.DelayWithBackground  main.o
+    0x08000b20   0x08000b20   0x00000006   Code   RO           24    i.Error_Handler     main.o
+    0x08000b26   0x08000b26   0x00000030   Code   RO         2893    i.FSUS_CalcChecksum  fashion_star_uart_servo.o
+    0x08000b56   0x08000b56   0x0000003e   Code   RO         2896    i.FSUS_IsValidResponsePackage  fashion_star_uart_servo.o
+    0x08000b94   0x08000b94   0x00000058   Code   RO         2897    i.FSUS_Package2RingBuffer  fashion_star_uart_servo.o
+    0x08000bec   0x08000bec   0x0000007c   Code   RO         2900    i.FSUS_QueryServoAngleMTurn  fashion_star_uart_servo.o
+    0x08000c68   0x08000c68   0x000000e0   Code   RO         2902    i.FSUS_RecvPackage  fashion_star_uart_servo.o
+    0x08000d48   0x08000d48   0x00000050   Code   RO         2905    i.FSUS_SendPackage_Common  fashion_star_uart_servo.o
+    0x08000d98   0x08000d98   0x000000e4   Code   RO         2914    i.FSUS_SetServoAngleMTurnByVelocity  fashion_star_uart_servo.o
+    0x08000e7c   0x08000e7c   0x0000005c   Code   RO           25    i.FillVisionDebugInfo  main.o
+    0x08000ed8   0x08000ed8   0x00000018   Code   RO           26    i.GetAbsoluteFloat  main.o
+    0x08000ef0   0x08000ef0   0x0000003a   Code   RO           28    i.GetCameraFrameStateSnapshot  main.o
     0x08000f2a   0x08000f2a   0x00000002   PAD
-    0x08000f2c   0x08000f2c   0x00000040   Code   RO           30    i.GetPollinatePose  main.o
-    0x08000f6c   0x08000f6c   0x00000056   Code   RO         1655    i.HAL_DMA_Abort     stm32f1xx_hal_dma.o
+    0x08000f2c   0x08000f2c   0x00000040   Code   RO           31    i.GetPollinatePose  main.o
+    0x08000f6c   0x08000f6c   0x00000056   Code   RO         1665    i.HAL_DMA_Abort     stm32f1xx_hal_dma.o
     0x08000fc2   0x08000fc2   0x00000002   PAD
-    0x08000fc4   0x08000fc4   0x000000b0   Code   RO         1656    i.HAL_DMA_Abort_IT  stm32f1xx_hal_dma.o
-    0x08001074   0x08001074   0x0000019c   Code   RO         1660    i.HAL_DMA_IRQHandler  stm32f1xx_hal_dma.o
-    0x08001210   0x08001210   0x00000068   Code   RO         1661    i.HAL_DMA_Init      stm32f1xx_hal_dma.o
-    0x08001278   0x08001278   0x0000009c   Code   RO         1665    i.HAL_DMA_Start_IT  stm32f1xx_hal_dma.o
-    0x08001314   0x08001314   0x00000028   Code   RO         1276    i.HAL_Delay         stm32f1xx_hal.o
-    0x0800133c   0x0800133c   0x00000320   Code   RO         1591    i.HAL_GPIO_Init     stm32f1xx_hal_gpio.o
-    0x0800165c   0x0800165c   0x0000000c   Code   RO         1280    i.HAL_GetTick       stm32f1xx_hal.o
-    0x08001668   0x08001668   0x000001d0   Code   RO          803    i.HAL_I2C_Init      stm32f1xx_hal_i2c.o
-    0x08001838   0x08001838   0x0000008c   Code   RO          537    i.HAL_I2C_MspInit   i2c.o
-    0x080018c4   0x080018c4   0x00000018   Code   RO         1286    i.HAL_IncTick       stm32f1xx_hal.o
-    0x080018dc   0x080018dc   0x00000028   Code   RO         1287    i.HAL_Init          stm32f1xx_hal.o
-    0x08001904   0x08001904   0x0000004c   Code   RO         1288    i.HAL_InitTick      stm32f1xx_hal.o
-    0x08001950   0x08001950   0x00000054   Code   RO          732    i.HAL_MspInit       stm32f1xx_hal_msp.o
-    0x080019a4   0x080019a4   0x00000028   Code   RO         1751    i.HAL_NVIC_EnableIRQ  stm32f1xx_hal_cortex.o
-    0x080019cc   0x080019cc   0x0000007c   Code   RO         1757    i.HAL_NVIC_SetPriority  stm32f1xx_hal_cortex.o
-    0x08001a48   0x08001a48   0x00000028   Code   RO         1758    i.HAL_NVIC_SetPriorityGrouping  stm32f1xx_hal_cortex.o
-    0x08001a70   0x08001a70   0x0000018c   Code   RO         1444    i.HAL_RCC_ClockConfig  stm32f1xx_hal_rcc.o
-    0x08001bfc   0x08001bfc   0x0000000c   Code   RO         1449    i.HAL_RCC_GetHCLKFreq  stm32f1xx_hal_rcc.o
-    0x08001c08   0x08001c08   0x00000020   Code   RO         1451    i.HAL_RCC_GetPCLK1Freq  stm32f1xx_hal_rcc.o
-    0x08001c28   0x08001c28   0x00000020   Code   RO         1452    i.HAL_RCC_GetPCLK2Freq  stm32f1xx_hal_rcc.o
-    0x08001c48   0x08001c48   0x00000070   Code   RO         1453    i.HAL_RCC_GetSysClockFreq  stm32f1xx_hal_rcc.o
-    0x08001cb8   0x08001cb8   0x00000464   Code   RO         1456    i.HAL_RCC_OscConfig  stm32f1xx_hal_rcc.o
-    0x0800211c   0x0800211c   0x00000034   Code   RO         1762    i.HAL_SYSTICK_Config  stm32f1xx_hal_cortex.o
-    0x08002150   0x08002150   0x00000002   Code   RO         2289    i.HAL_UARTEx_RxEventCallback  stm32f1xx_hal_uart.o
-    0x08002152   0x08002152   0x00000002   Code   RO         2303    i.HAL_UART_ErrorCallback  stm32f1xx_hal_uart.o
-    0x08002154   0x08002154   0x000002e4   Code   RO         2306    i.HAL_UART_IRQHandler  stm32f1xx_hal_uart.o
-    0x08002438   0x08002438   0x00000076   Code   RO         2307    i.HAL_UART_Init     stm32f1xx_hal_uart.o
+    0x08000fc4   0x08000fc4   0x000000b0   Code   RO         1666    i.HAL_DMA_Abort_IT  stm32f1xx_hal_dma.o
+    0x08001074   0x08001074   0x0000019c   Code   RO         1670    i.HAL_DMA_IRQHandler  stm32f1xx_hal_dma.o
+    0x08001210   0x08001210   0x00000068   Code   RO         1671    i.HAL_DMA_Init      stm32f1xx_hal_dma.o
+    0x08001278   0x08001278   0x0000009c   Code   RO         1675    i.HAL_DMA_Start_IT  stm32f1xx_hal_dma.o
+    0x08001314   0x08001314   0x00000028   Code   RO         1286    i.HAL_Delay         stm32f1xx_hal.o
+    0x0800133c   0x0800133c   0x00000320   Code   RO         1601    i.HAL_GPIO_Init     stm32f1xx_hal_gpio.o
+    0x0800165c   0x0800165c   0x0000000c   Code   RO         1290    i.HAL_GetTick       stm32f1xx_hal.o
+    0x08001668   0x08001668   0x000001d0   Code   RO          813    i.HAL_I2C_Init      stm32f1xx_hal_i2c.o
+    0x08001838   0x08001838   0x0000008c   Code   RO          547    i.HAL_I2C_MspInit   i2c.o
+    0x080018c4   0x080018c4   0x00000018   Code   RO         1296    i.HAL_IncTick       stm32f1xx_hal.o
+    0x080018dc   0x080018dc   0x00000028   Code   RO         1297    i.HAL_Init          stm32f1xx_hal.o
+    0x08001904   0x08001904   0x0000004c   Code   RO         1298    i.HAL_InitTick      stm32f1xx_hal.o
+    0x08001950   0x08001950   0x00000054   Code   RO          742    i.HAL_MspInit       stm32f1xx_hal_msp.o
+    0x080019a4   0x080019a4   0x00000028   Code   RO         1761    i.HAL_NVIC_EnableIRQ  stm32f1xx_hal_cortex.o
+    0x080019cc   0x080019cc   0x0000007c   Code   RO         1767    i.HAL_NVIC_SetPriority  stm32f1xx_hal_cortex.o
+    0x08001a48   0x08001a48   0x00000028   Code   RO         1768    i.HAL_NVIC_SetPriorityGrouping  stm32f1xx_hal_cortex.o
+    0x08001a70   0x08001a70   0x0000018c   Code   RO         1454    i.HAL_RCC_ClockConfig  stm32f1xx_hal_rcc.o
+    0x08001bfc   0x08001bfc   0x0000000c   Code   RO         1459    i.HAL_RCC_GetHCLKFreq  stm32f1xx_hal_rcc.o
+    0x08001c08   0x08001c08   0x00000020   Code   RO         1461    i.HAL_RCC_GetPCLK1Freq  stm32f1xx_hal_rcc.o
+    0x08001c28   0x08001c28   0x00000020   Code   RO         1462    i.HAL_RCC_GetPCLK2Freq  stm32f1xx_hal_rcc.o
+    0x08001c48   0x08001c48   0x00000070   Code   RO         1463    i.HAL_RCC_GetSysClockFreq  stm32f1xx_hal_rcc.o
+    0x08001cb8   0x08001cb8   0x00000464   Code   RO         1466    i.HAL_RCC_OscConfig  stm32f1xx_hal_rcc.o
+    0x0800211c   0x0800211c   0x00000034   Code   RO         1772    i.HAL_SYSTICK_Config  stm32f1xx_hal_cortex.o
+    0x08002150   0x08002150   0x00000002   Code   RO         2299    i.HAL_UARTEx_RxEventCallback  stm32f1xx_hal_uart.o
+    0x08002152   0x08002152   0x00000002   Code   RO         2313    i.HAL_UART_ErrorCallback  stm32f1xx_hal_uart.o
+    0x08002154   0x08002154   0x000002e4   Code   RO         2316    i.HAL_UART_IRQHandler  stm32f1xx_hal_uart.o
+    0x08002438   0x08002438   0x00000076   Code   RO         2317    i.HAL_UART_Init     stm32f1xx_hal_uart.o
     0x080024ae   0x080024ae   0x00000002   PAD
-    0x080024b0   0x080024b0   0x000001d0   Code   RO          579    i.HAL_UART_MspInit  usart.o
-    0x08002680   0x08002680   0x0000002c   Code   RO         2311    i.HAL_UART_Receive_DMA  stm32f1xx_hal_uart.o
-    0x080026ac   0x080026ac   0x0000002c   Code   RO         2312    i.HAL_UART_Receive_IT  stm32f1xx_hal_uart.o
-    0x080026d8   0x080026d8   0x00000034   Code   RO         3181    i.HAL_UART_RxCpltCallback  user_uart.o
-    0x0800270c   0x0800270c   0x00000002   Code   RO         2314    i.HAL_UART_RxHalfCpltCallback  stm32f1xx_hal_uart.o
-    0x0800270e   0x0800270e   0x000000be   Code   RO         2315    i.HAL_UART_Transmit  stm32f1xx_hal_uart.o
-    0x080027cc   0x080027cc   0x00000002   Code   RO         2318    i.HAL_UART_TxCpltCallback  stm32f1xx_hal_uart.o
-    0x080027ce   0x080027ce   0x00000004   Code   RO          635    i.HardFault_Handler  stm32f1xx_it.o
+    0x080024b0   0x080024b0   0x000001d0   Code   RO          589    i.HAL_UART_MspInit  usart.o
+    0x08002680   0x08002680   0x0000002c   Code   RO         2321    i.HAL_UART_Receive_DMA  stm32f1xx_hal_uart.o
+    0x080026ac   0x080026ac   0x0000002c   Code   RO         2322    i.HAL_UART_Receive_IT  stm32f1xx_hal_uart.o
+    0x080026d8   0x080026d8   0x00000034   Code   RO         3191    i.HAL_UART_RxCpltCallback  user_uart.o
+    0x0800270c   0x0800270c   0x00000002   Code   RO         2324    i.HAL_UART_RxHalfCpltCallback  stm32f1xx_hal_uart.o
+    0x0800270e   0x0800270e   0x000000be   Code   RO         2325    i.HAL_UART_Transmit  stm32f1xx_hal_uart.o
+    0x080027cc   0x080027cc   0x00000002   Code   RO         2328    i.HAL_UART_TxCpltCallback  stm32f1xx_hal_uart.o
+    0x080027ce   0x080027ce   0x00000004   Code   RO          645    i.HardFault_Handler  stm32f1xx_it.o
     0x080027d2   0x080027d2   0x00000002   PAD
-    0x080027d4   0x080027d4   0x0000008c   Code   RO           32    i.IsAreaBPose       main.o
-    0x08002860   0x08002860   0x00000012   Code   RO           33    i.IsCameraCoordinateValid  main.o
-    0x08002872   0x08002872   0x0000002c   Code   RO           34    i.IsFloatDifferent  main.o
+    0x080027d4   0x080027d4   0x0000008c   Code   RO           33    i.IsAreaBPose       main.o
+    0x08002860   0x08002860   0x00000012   Code   RO           34    i.IsCameraCoordinateValid  main.o
+    0x08002872   0x08002872   0x0000002c   Code   RO           35    i.IsFloatDifferent  main.o
     0x0800289e   0x0800289e   0x00000002   PAD
-    0x080028a0   0x080028a0   0x00000020   Code   RO           35    i.IsResetPose       main.o
-    0x080028c0   0x080028c0   0x00000010   Code   RO         3405    i.LimitMotorRpm     steping_motor.o
-    0x080028d0   0x080028d0   0x00000034   Code   RO          512    i.MX_DMA_Init       dma.o
-    0x08002904   0x08002904   0x00000058   Code   RO          488    i.MX_GPIO_Init      gpio.o
-    0x0800295c   0x0800295c   0x0000003c   Code   RO          538    i.MX_I2C1_Init      i2c.o
-    0x08002998   0x08002998   0x00000038   Code   RO          580    i.MX_USART1_UART_Init  usart.o
-    0x080029d0   0x080029d0   0x00000038   Code   RO          581    i.MX_USART2_UART_Init  usart.o
-    0x08002a08   0x08002a08   0x00000038   Code   RO          582    i.MX_USART3_UART_Init  usart.o
-    0x08002a40   0x08002a40   0x00000004   Code   RO          636    i.MemManage_Handler  stm32f1xx_it.o
-    0x08002a44   0x08002a44   0x00000104   Code   RO           36    i.MoveArmToAreaCPullbackPose  main.o
-    0x08002b48   0x08002b48   0x00000134   Code   RO           37    i.MoveArmToAreaCResetPose  main.o
-    0x08002c7c   0x08002c7c   0x000001d8   Code   RO           38    i.MoveArmToPollinatePose  main.o
-    0x08002e54   0x08002e54   0x00000424   Code   RO           39    i.MoveArmToPose     main.o
-    0x08003278   0x08003278   0x00000004   Code   RO          637    i.NMI_Handler       stm32f1xx_it.o
-    0x0800327c   0x0800327c   0x00000058   Code   RO           43    i.NormalizeServoTargetNearCurrent  main.o
-    0x080032d4   0x080032d4   0x000000f0   Code   RO           44    i.ParseCameraPacket  main.o
-    0x080033c4   0x080033c4   0x00000048   Code   RO           45    i.ParseCameraPacketTextIfReady  main.o
-    0x0800340c   0x0800340c   0x00000002   Code   RO          638    i.PendSV_Handler    stm32f1xx_it.o
-    0x0800340e   0x0800340e   0x00000002   PAD
-    0x08003410   0x08003410   0x00000020   Code   RO           46    i.PlayVoiceMessage  main.o
-    0x08003430   0x08003430   0x00000028   Code   RO         1457    i.RCC_Delay         stm32f1xx_hal_rcc.o
-    0x08003458   0x08003458   0x00000124   Code   RO           51    i.RefreshPollinateCompDebugStream  main.o
-    0x0800357c   0x0800357c   0x00000018   Code   RO         2687    i.RingBuffer_GetByteFree  ring_buffer.o
-    0x08003594   0x08003594   0x00000022   Code   RO         2688    i.RingBuffer_GetByteUsed  ring_buffer.o
-    0x080035b6   0x080035b6   0x0000000a   Code   RO         2689    i.RingBuffer_GetCapacity  ring_buffer.o
-    0x080035c0   0x080035c0   0x00000038   Code   RO         2690    i.RingBuffer_GetChecksum  ring_buffer.o
-    0x080035f8   0x080035f8   0x0000002c   Code   RO         2691    i.RingBuffer_GetValueByIndex  ring_buffer.o
-    0x08003624   0x08003624   0x00000026   Code   RO         2692    i.RingBuffer_Init   ring_buffer.o
-    0x0800364a   0x0800364a   0x0000001e   Code   RO         2693    i.RingBuffer_IsEmpty  ring_buffer.o
-    0x08003668   0x08003668   0x00000014   Code   RO         2694    i.RingBuffer_IsFull  ring_buffer.o
-    0x0800367c   0x0800367c   0x0000002c   Code   RO         2695    i.RingBuffer_PeekByte  ring_buffer.o
-    0x080036a8   0x080036a8   0x00000040   Code   RO         2696    i.RingBuffer_PeekUShort  ring_buffer.o
-    0x080036e8   0x080036e8   0x00000032   Code   RO         2697    i.RingBuffer_Pop    ring_buffer.o
-    0x0800371a   0x0800371a   0x0000002a   Code   RO         2698    i.RingBuffer_Push   ring_buffer.o
-    0x08003744   0x08003744   0x0000000c   Code   RO         2699    i.RingBuffer_ReadByte  ring_buffer.o
-    0x08003750   0x08003750   0x0000001e   Code   RO         2700    i.RingBuffer_ReadByteArray  ring_buffer.o
-    0x0800376e   0x0800376e   0x00000016   Code   RO         2705    i.RingBuffer_ReadUShort  ring_buffer.o
-    0x08003784   0x08003784   0x00000010   Code   RO         2708    i.RingBuffer_WriteByte  ring_buffer.o
-    0x08003794   0x08003794   0x0000001e   Code   RO         2709    i.RingBuffer_WriteByteArray  ring_buffer.o
-    0x080037b2   0x080037b2   0x00000012   Code   RO         2711    i.RingBuffer_WriteLong  ring_buffer.o
-    0x080037c4   0x080037c4   0x00000012   Code   RO         2712    i.RingBuffer_WriteShort  ring_buffer.o
-    0x080037d6   0x080037d6   0x00000012   Code   RO         2714    i.RingBuffer_WriteUShort  ring_buffer.o
-    0x080037e8   0x080037e8   0x000000dc   Code   RO           57    i.RunAreaCFixedPollination  main.o
-    0x080038c4   0x080038c4   0x00000030   Code   RO           63    i.RunProgramByMode  main.o
-    0x080038f4   0x080038f4   0x00000002   Code   RO          639    i.SVC_Handler       stm32f1xx_it.o
-    0x080038f6   0x080038f6   0x00000002   PAD
-    0x080038f8   0x080038f8   0x00000098   Code   RO         3406    i.SendPositionCommand  steping_motor.o
-    0x08003990   0x08003990   0x00000008   Code   RO           69    i.ServiceBackgroundTasks  main.o
-    0x08003998   0x08003998   0x000000a0   Code   RO           70    i.ShouldDelayServo4ForAreaBReverseEntry  main.o
-    0x08003a38   0x08003a38   0x000000d0   Code   RO           71    i.ShouldUseAreaARetractSafeOrder  main.o
-    0x08003b08   0x08003b08   0x00000078   Code   RO           72    i.ShouldUseAreaBReverseSafeTurnPose  main.o
-    0x08003b80   0x08003b80   0x00000050   Code   RO           73    i.StartCameraUartReceive  main.o
-    0x08003bd0   0x08003bd0   0x00000008   Code   RO          640    i.SysTick_Handler   stm32f1xx_it.o
-    0x08003bd8   0x08003bd8   0x00000066   Code   RO           75    i.SystemClock_Config  main.o
-    0x08003c3e   0x08003c3e   0x00000002   Code   RO         2651    i.SystemInit        system_stm32f1xx.o
-    0x08003c40   0x08003c40   0x00000014   Code   RO         2320    i.UART_DMAAbortOnError  stm32f1xx_hal_uart.o
-    0x08003c54   0x08003c54   0x00000050   Code   RO         2321    i.UART_DMAError     stm32f1xx_hal_uart.o
-    0x08003ca4   0x08003ca4   0x000000b4   Code   RO         2322    i.UART_DMAReceiveCplt  stm32f1xx_hal_uart.o
-    0x08003d58   0x08003d58   0x00000024   Code   RO         2324    i.UART_DMARxHalfCplt  stm32f1xx_hal_uart.o
-    0x08003d7c   0x08003d7c   0x0000006c   Code   RO         2330    i.UART_EndRxTransfer  stm32f1xx_hal_uart.o
-    0x08003de8   0x08003de8   0x00000020   Code   RO         2331    i.UART_EndTransmit_IT  stm32f1xx_hal_uart.o
-    0x08003e08   0x08003e08   0x00000026   Code   RO         2332    i.UART_EndTxTransfer  stm32f1xx_hal_uart.o
-    0x08003e2e   0x08003e2e   0x000000fc   Code   RO         2333    i.UART_Receive_IT   stm32f1xx_hal_uart.o
-    0x08003f2a   0x08003f2a   0x00000002   PAD
-    0x08003f2c   0x08003f2c   0x000000fc   Code   RO         2334    i.UART_SetConfig    stm32f1xx_hal_uart.o
-    0x08004028   0x08004028   0x000000c8   Code   RO         2335    i.UART_Start_Receive_DMA  stm32f1xx_hal_uart.o
-    0x080040f0   0x080040f0   0x00000040   Code   RO         2336    i.UART_Start_Receive_IT  stm32f1xx_hal_uart.o
-    0x08004130   0x08004130   0x00000060   Code   RO         2337    i.UART_Transmit_IT  stm32f1xx_hal_uart.o
-    0x08004190   0x08004190   0x0000008c   Code   RO         2338    i.UART_WaitOnFlagUntilTimeout  stm32f1xx_hal_uart.o
-    0x0800421c   0x0800421c   0x00000010   Code   RO          641    i.USART1_IRQHandler  stm32f1xx_it.o
-    0x0800422c   0x0800422c   0x00000010   Code   RO          642    i.USART2_IRQHandler  stm32f1xx_it.o
-    0x0800423c   0x0800423c   0x00000038   Code   RO          643    i.USART3_IRQHandler  stm32f1xx_it.o
-    0x08004274   0x08004274   0x000000a0   Code   RO           76    i.UpdateVisionDebugGlobals  main.o
-    0x08004314   0x08004314   0x00000004   Code   RO          644    i.UsageFault_Handler  stm32f1xx_it.o
-    0x08004318   0x08004318   0x00000026   Code   RO         3182    i.Usart_SendAll     user_uart.o
-    0x0800433e   0x0800433e   0x00000002   PAD
-    0x08004340   0x08004340   0x00000050   Code   RO         3183    i.User_Uart_Init    user_uart.o
-    0x08004390   0x08004390   0x00000010   Code   RO         1764    i.__NVIC_GetPriorityGrouping  stm32f1xx_hal_cortex.o
-    0x080043a0   0x080043a0   0x00000028   Code   RO         1765    i.__NVIC_SetPriority  stm32f1xx_hal_cortex.o
-    0x080043c8   0x080043c8   0x00000008   Code   RO         3977    i.__aeabi_errno_addr  mc_w.l(errno.o)
-    0x080043d0   0x080043d0   0x0000000e   Code   RO         4047    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x080043de   0x080043de   0x00000002   Code   RO         4048    i.__scatterload_null  mc_w.l(handlers.o)
-    0x080043e0   0x080043e0   0x0000000e   Code   RO         4049    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x080043ee   0x080043ee   0x00000002   PAD
-    0x080043f0   0x080043f0   0x00000094   Code   RO         3408    i.chassis_move_forward  steping_motor.o
-    0x08004484   0x08004484   0x00000074   Code   RO         3409    i.chassis_prepare   steping_motor.o
-    0x080044f8   0x080044f8   0x00000028   Code   RO         3411    i.chassis_set_motion_config  steping_motor.o
-    0x08004520   0x08004520   0x00000048   Code   RO           77    i.main              main.o
-    0x08004568   0x08004568   0x0000004c   Code   RO         3412    i.motor_enable      steping_motor.o
-    0x080045b4   0x080045b4   0x00000028   Code   RO         3414    i.motor_move_to_pulse_sync  steping_motor.o
-    0x080045dc   0x080045dc   0x00000030   Code   RO         3415    i.motor_reset_current_position  steping_motor.o
-    0x0800460c   0x0800460c   0x00000030   Code   RO         3419    i.motor_run_synchronous_motion  steping_motor.o
-    0x0800463c   0x0800463c   0x00000264   Data   RO           79    .constdata          main.o
-    0x080048a0   0x080048a0   0x00000012   Data   RO         1458    .constdata          stm32f1xx_hal_rcc.o
-    0x080048b2   0x080048b2   0x00000018   Data   RO         2652    .constdata          system_stm32f1xx.o
-    0x080048ca   0x080048ca   0x00000002   PAD
-    0x080048cc   0x080048cc   0x00000168   Data   RO         2911    .constdata          fashion_star_uart_servo.o
-    0x08004a34   0x08004a34   0x00000081   Data   RO         4014    .constdata          mc_w.l(ctype_o.o)
-    0x08004ab5   0x08004ab5   0x00000003   PAD
-    0x08004ab8   0x08004ab8   0x00000004   Data   RO         4015    .constdata          mc_w.l(ctype_o.o)
-    0x08004abc   0x08004abc   0x00000020   Data   RO         4045    Region$$Table       anon$$obj.o
+    0x080028a0   0x080028a0   0x00000020   Code   RO           36    i.IsResetPose       main.o
+    0x080028c0   0x080028c0   0x00000010   Code   RO         3415    i.LimitMotorRpm     steping_motor.o
+    0x080028d0   0x080028d0   0x00000034   Code   RO          522    i.MX_DMA_Init       dma.o
+    0x08002904   0x08002904   0x00000058   Code   RO          498    i.MX_GPIO_Init      gpio.o
+    0x0800295c   0x0800295c   0x0000003c   Code   RO          548    i.MX_I2C1_Init      i2c.o
+    0x08002998   0x08002998   0x00000038   Code   RO          590    i.MX_USART1_UART_Init  usart.o
+    0x080029d0   0x080029d0   0x00000038   Code   RO          591    i.MX_USART2_UART_Init  usart.o
+    0x08002a08   0x08002a08   0x00000038   Code   RO          592    i.MX_USART3_UART_Init  usart.o
+    0x08002a40   0x08002a40   0x00000004   Code   RO          646    i.MemManage_Handler  stm32f1xx_it.o
+    0x08002a44   0x08002a44   0x000000fc   Code   RO           37    i.MoveArmToAreaCPullbackPose  main.o
+    0x08002b40   0x08002b40   0x00000134   Code   RO           38    i.MoveArmToAreaCResetPose  main.o
+    0x08002c74   0x08002c74   0x000001d8   Code   RO           39    i.MoveArmToPollinatePose  main.o
+    0x08002e4c   0x08002e4c   0x00000424   Code   RO           40    i.MoveArmToPose     main.o
+    0x08003270   0x08003270   0x00000004   Code   RO          647    i.NMI_Handler       stm32f1xx_it.o
+    0x08003274   0x08003274   0x00000058   Code   RO           44    i.NormalizeServoTargetNearCurrent  main.o
+    0x080032cc   0x080032cc   0x000000f0   Code   RO           45    i.ParseCameraPacket  main.o
+    0x080033bc   0x080033bc   0x00000048   Code   RO           46    i.ParseCameraPacketTextIfReady  main.o
+    0x08003404   0x08003404   0x00000002   Code   RO          648    i.PendSV_Handler    stm32f1xx_it.o
+    0x08003406   0x08003406   0x00000002   PAD
+    0x08003408   0x08003408   0x00000020   Code   RO           47    i.PlayVoiceMessage  main.o
+    0x08003428   0x08003428   0x00000028   Code   RO         1467    i.RCC_Delay         stm32f1xx_hal_rcc.o
+    0x08003450   0x08003450   0x00000124   Code   RO           52    i.RefreshPollinateCompDebugStream  main.o
+    0x08003574   0x08003574   0x00000018   Code   RO         2697    i.RingBuffer_GetByteFree  ring_buffer.o
+    0x0800358c   0x0800358c   0x00000022   Code   RO         2698    i.RingBuffer_GetByteUsed  ring_buffer.o
+    0x080035ae   0x080035ae   0x0000000a   Code   RO         2699    i.RingBuffer_GetCapacity  ring_buffer.o
+    0x080035b8   0x080035b8   0x00000038   Code   RO         2700    i.RingBuffer_GetChecksum  ring_buffer.o
+    0x080035f0   0x080035f0   0x0000002c   Code   RO         2701    i.RingBuffer_GetValueByIndex  ring_buffer.o
+    0x0800361c   0x0800361c   0x00000026   Code   RO         2702    i.RingBuffer_Init   ring_buffer.o
+    0x08003642   0x08003642   0x0000001e   Code   RO         2703    i.RingBuffer_IsEmpty  ring_buffer.o
+    0x08003660   0x08003660   0x00000014   Code   RO         2704    i.RingBuffer_IsFull  ring_buffer.o
+    0x08003674   0x08003674   0x0000002c   Code   RO         2705    i.RingBuffer_PeekByte  ring_buffer.o
+    0x080036a0   0x080036a0   0x00000040   Code   RO         2706    i.RingBuffer_PeekUShort  ring_buffer.o
+    0x080036e0   0x080036e0   0x00000032   Code   RO         2707    i.RingBuffer_Pop    ring_buffer.o
+    0x08003712   0x08003712   0x0000002a   Code   RO         2708    i.RingBuffer_Push   ring_buffer.o
+    0x0800373c   0x0800373c   0x0000000c   Code   RO         2709    i.RingBuffer_ReadByte  ring_buffer.o
+    0x08003748   0x08003748   0x0000001e   Code   RO         2710    i.RingBuffer_ReadByteArray  ring_buffer.o
+    0x08003766   0x08003766   0x00000016   Code   RO         2715    i.RingBuffer_ReadUShort  ring_buffer.o
+    0x0800377c   0x0800377c   0x00000010   Code   RO         2718    i.RingBuffer_WriteByte  ring_buffer.o
+    0x0800378c   0x0800378c   0x0000001e   Code   RO         2719    i.RingBuffer_WriteByteArray  ring_buffer.o
+    0x080037aa   0x080037aa   0x00000012   Code   RO         2721    i.RingBuffer_WriteLong  ring_buffer.o
+    0x080037bc   0x080037bc   0x00000012   Code   RO         2722    i.RingBuffer_WriteShort  ring_buffer.o
+    0x080037ce   0x080037ce   0x00000012   Code   RO         2724    i.RingBuffer_WriteUShort  ring_buffer.o
+    0x080037e0   0x080037e0   0x000000a8   Code   RO           60    i.RunAreaCSingleFlowerDebug  main.o
+    0x08003888   0x08003888   0x00000030   Code   RO           65    i.RunProgramByMode  main.o
+    0x080038b8   0x080038b8   0x00000002   Code   RO          649    i.SVC_Handler       stm32f1xx_it.o
+    0x080038ba   0x080038ba   0x00000008   Code   RO           71    i.ServiceBackgroundTasks  main.o
+    0x080038c2   0x080038c2   0x00000002   PAD
+    0x080038c4   0x080038c4   0x000000a0   Code   RO           72    i.ShouldDelayServo4ForAreaBReverseEntry  main.o
+    0x08003964   0x08003964   0x000000d0   Code   RO           73    i.ShouldUseAreaARetractSafeOrder  main.o
+    0x08003a34   0x08003a34   0x00000078   Code   RO           74    i.ShouldUseAreaBReverseSafeTurnPose  main.o
+    0x08003aac   0x08003aac   0x00000050   Code   RO           75    i.StartCameraUartReceive  main.o
+    0x08003afc   0x08003afc   0x00000008   Code   RO          650    i.SysTick_Handler   stm32f1xx_it.o
+    0x08003b04   0x08003b04   0x00000066   Code   RO           77    i.SystemClock_Config  main.o
+    0x08003b6a   0x08003b6a   0x00000002   Code   RO         2661    i.SystemInit        system_stm32f1xx.o
+    0x08003b6c   0x08003b6c   0x00000014   Code   RO         2330    i.UART_DMAAbortOnError  stm32f1xx_hal_uart.o
+    0x08003b80   0x08003b80   0x00000050   Code   RO         2331    i.UART_DMAError     stm32f1xx_hal_uart.o
+    0x08003bd0   0x08003bd0   0x000000b4   Code   RO         2332    i.UART_DMAReceiveCplt  stm32f1xx_hal_uart.o
+    0x08003c84   0x08003c84   0x00000024   Code   RO         2334    i.UART_DMARxHalfCplt  stm32f1xx_hal_uart.o
+    0x08003ca8   0x08003ca8   0x0000006c   Code   RO         2340    i.UART_EndRxTransfer  stm32f1xx_hal_uart.o
+    0x08003d14   0x08003d14   0x00000020   Code   RO         2341    i.UART_EndTransmit_IT  stm32f1xx_hal_uart.o
+    0x08003d34   0x08003d34   0x00000026   Code   RO         2342    i.UART_EndTxTransfer  stm32f1xx_hal_uart.o
+    0x08003d5a   0x08003d5a   0x000000fc   Code   RO         2343    i.UART_Receive_IT   stm32f1xx_hal_uart.o
+    0x08003e56   0x08003e56   0x00000002   PAD
+    0x08003e58   0x08003e58   0x000000fc   Code   RO         2344    i.UART_SetConfig    stm32f1xx_hal_uart.o
+    0x08003f54   0x08003f54   0x000000c8   Code   RO         2345    i.UART_Start_Receive_DMA  stm32f1xx_hal_uart.o
+    0x0800401c   0x0800401c   0x00000040   Code   RO         2346    i.UART_Start_Receive_IT  stm32f1xx_hal_uart.o
+    0x0800405c   0x0800405c   0x00000060   Code   RO         2347    i.UART_Transmit_IT  stm32f1xx_hal_uart.o
+    0x080040bc   0x080040bc   0x0000008c   Code   RO         2348    i.UART_WaitOnFlagUntilTimeout  stm32f1xx_hal_uart.o
+    0x08004148   0x08004148   0x00000010   Code   RO          651    i.USART1_IRQHandler  stm32f1xx_it.o
+    0x08004158   0x08004158   0x00000010   Code   RO          652    i.USART2_IRQHandler  stm32f1xx_it.o
+    0x08004168   0x08004168   0x00000038   Code   RO          653    i.USART3_IRQHandler  stm32f1xx_it.o
+    0x080041a0   0x080041a0   0x000000a0   Code   RO           78    i.UpdateVisionDebugGlobals  main.o
+    0x08004240   0x08004240   0x00000004   Code   RO          654    i.UsageFault_Handler  stm32f1xx_it.o
+    0x08004244   0x08004244   0x00000026   Code   RO         3192    i.Usart_SendAll     user_uart.o
+    0x0800426a   0x0800426a   0x00000002   PAD
+    0x0800426c   0x0800426c   0x00000050   Code   RO         3193    i.User_Uart_Init    user_uart.o
+    0x080042bc   0x080042bc   0x00000010   Code   RO         1774    i.__NVIC_GetPriorityGrouping  stm32f1xx_hal_cortex.o
+    0x080042cc   0x080042cc   0x00000028   Code   RO         1775    i.__NVIC_SetPriority  stm32f1xx_hal_cortex.o
+    0x080042f4   0x080042f4   0x00000008   Code   RO         3987    i.__aeabi_errno_addr  mc_w.l(errno.o)
+    0x080042fc   0x080042fc   0x0000000e   Code   RO         4057    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x0800430a   0x0800430a   0x00000002   Code   RO         4058    i.__scatterload_null  mc_w.l(handlers.o)
+    0x0800430c   0x0800430c   0x0000000e   Code   RO         4059    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x0800431a   0x0800431a   0x00000074   Code   RO         3419    i.chassis_prepare   steping_motor.o
+    0x0800438e   0x0800438e   0x00000002   PAD
+    0x08004390   0x08004390   0x00000028   Code   RO         3421    i.chassis_set_motion_config  steping_motor.o
+    0x080043b8   0x080043b8   0x00000048   Code   RO           79    i.main              main.o
+    0x08004400   0x08004400   0x0000004c   Code   RO         3422    i.motor_enable      steping_motor.o
+    0x0800444c   0x0800444c   0x00000030   Code   RO         3425    i.motor_reset_current_position  steping_motor.o
+    0x0800447c   0x0800447c   0x00000264   Data   RO           81    .constdata          main.o
+    0x080046e0   0x080046e0   0x00000012   Data   RO         1468    .constdata          stm32f1xx_hal_rcc.o
+    0x080046f2   0x080046f2   0x00000018   Data   RO         2662    .constdata          system_stm32f1xx.o
+    0x0800470a   0x0800470a   0x00000002   PAD
+    0x0800470c   0x0800470c   0x00000168   Data   RO         2921    .constdata          fashion_star_uart_servo.o
+    0x08004874   0x08004874   0x00000081   Data   RO         4024    .constdata          mc_w.l(ctype_o.o)
+    0x080048f5   0x080048f5   0x00000003   PAD
+    0x080048f8   0x080048f8   0x00000004   Data   RO         4025    .constdata          mc_w.l(ctype_o.o)
+    0x080048fc   0x080048fc   0x00000020   Data   RO         4055    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08004adc, Size: 0x00001028, Max: 0x00005000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0800491c, Size: 0x00001028, Max: 0x00005000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08004adc   0x0000009c   Data   RW           80    .data               main.o
-    0x2000009c   0x08004b78   0x00000009   Data   RW         1294    .data               stm32f1xx_hal.o
-    0x200000a5   0x08004b81   0x00000003   PAD
-    0x200000a8   0x08004b84   0x00000004   Data   RW         2653    .data               system_stm32f1xx.o
-    0x200000ac   0x08004b88   0x00000001   Data   RW         3185    .data               user_uart.o
-    0x200000ad   0x08004b89   0x00000003   PAD
-    0x200000b0   0x08004b8c   0x00000008   Data   RW         3420    .data               steping_motor.o
-    0x200000b8   0x08004b94   0x00000004   Data   RW         3586    .data               mc_w.l(strtok.o)
-    0x200000bc   0x08004b98   0x00000004   Data   RW         3980    .data               mc_w.l(errno.o)
-    0x200000c0        -       0x00000120   Zero   RW           78    .bss                main.o
-    0x200001e0        -       0x00000054   Zero   RW          539    .bss                i2c.o
-    0x20000234        -       0x0000011c   Zero   RW          583    .bss                usart.o
-    0x20000350        -       0x000004d8   Zero   RW         3184    .bss                user_uart.o
+    0x20000000   0x0800491c   0x0000009c   Data   RW           82    .data               main.o
+    0x2000009c   0x080049b8   0x00000009   Data   RW         1304    .data               stm32f1xx_hal.o
+    0x200000a5   0x080049c1   0x00000003   PAD
+    0x200000a8   0x080049c4   0x00000004   Data   RW         2663    .data               system_stm32f1xx.o
+    0x200000ac   0x080049c8   0x00000001   Data   RW         3195    .data               user_uart.o
+    0x200000ad   0x080049c9   0x00000003   PAD
+    0x200000b0   0x080049cc   0x00000008   Data   RW         3430    .data               steping_motor.o
+    0x200000b8   0x080049d4   0x00000004   Data   RW         3596    .data               mc_w.l(strtok.o)
+    0x200000bc   0x080049d8   0x00000004   Data   RW         3990    .data               mc_w.l(errno.o)
+    0x200000c0        -       0x00000120   Zero   RW           80    .bss                main.o
+    0x200001e0        -       0x00000054   Zero   RW          549    .bss                i2c.o
+    0x20000234        -       0x0000011c   Zero   RW          593    .bss                usart.o
+    0x20000350        -       0x000004d8   Zero   RW         3194    .bss                user_uart.o
     0x20000828        -       0x00000800   Zero   RW            1    STACK               startup_stm32f103xb.o
 
 
@@ -3084,10 +3098,10 @@ Image component sizes
        854         26        360          0          0      11291   fashion_star_uart_servo.o
         88          4          0          0          0        863   gpio.o
        200         28          0          0         84       1765   i2c.o
-      5350        732        612        156        288     433616   main.o
+      5290        728        612        156        288     433860   main.o
        620          0          0          0          0      13657   ring_buffer.o
         36          8        236          0       2048        820   startup_stm32f103xb.o
-       684         36          0          8          0       7230   steping_motor.o
+       296         18          0          8          0       4353   steping_motor.o
        192         36          0          9          0       6077   stm32f1xx_hal.o
        312         22          0          0          0      29707   stm32f1xx_hal_cortex.o
        978         12          0          0          0       5026   stm32f1xx_hal_dma.o
@@ -3102,9 +3116,9 @@ Image component sizes
        170         34          0          1       1240       3089   user_uart.o
 
     ----------------------------------------------------------------------
-     16068       1208       1284        184       3944     553635   Object Totals
+     15622       1186       1284        184       3944     551002   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        22          0          2          6          0          0   (incl. Padding)
+        24          0          2          6          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -3147,8 +3161,8 @@ Image component sizes
        100          0          0          0          0         76   fmul.o
 
     ----------------------------------------------------------------------
-      1676         30        136          8          0       2096   Library Totals
-         6          0          3          0          0          0   (incl. Padding)
+      1674         30        136          8          0       2096   Library Totals
+         4          0          3          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -3158,7 +3172,7 @@ Image component sizes
       1014          0          0          0          0       1096   mf_w.l
 
     ----------------------------------------------------------------------
-      1676         30        136          8          0       2096   Library Totals
+      1674         30        136          8          0       2096   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -3167,15 +3181,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     17744       1238       1420        192       3944     547615   Grand Totals
-     17744       1238       1420        192       3944     547615   ELF Image Totals
-     17744       1238       1420        192          0          0   ROM Totals
+     17296       1216       1420        192       3944     545190   Grand Totals
+     17296       1216       1420        192       3944     545190   ELF Image Totals
+     17296       1216       1420        192          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                19164 (  18.71kB)
+    Total RO  Size (Code + RO Data)                18716 (  18.28kB)
     Total RW  Size (RW Data + ZI Data)              4136 (   4.04kB)
-    Total ROM Size (Code + RO Data + RW Data)      19356 (  18.90kB)
+    Total ROM Size (Code + RO Data + RW Data)      18908 (  18.46kB)
 
 ==============================================================================
 
