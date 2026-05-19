@@ -217,6 +217,36 @@ void chassis_move_backward(uint32_t pulse_count, uint32_t finish_wait_ms)
     HAL_Delay(finish_wait_ms);
 }
 
+void chassis_turn_left(uint32_t pulse_count, uint32_t finish_wait_ms)
+{
+    motor_move_to_pulse_sync(CHASSIS_LEFT_FRONT_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, GetOppositeDirection(CHASSIS_DIR_LEFT_FRONT_FORWARD), g_chassis_motion_config.mode);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_RIGHT_FRONT_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, CHASSIS_DIR_RIGHT_FRONT_FORWARD, g_chassis_motion_config.mode);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_LEFT_REAR_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, GetOppositeDirection(CHASSIS_DIR_LEFT_REAR_FORWARD), g_chassis_motion_config.mode);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_RIGHT_REAR_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, CHASSIS_DIR_RIGHT_REAR_FORWARD, g_chassis_motion_config.mode);
+
+    HAL_Delay(g_chassis_motion_config.sync_delay_ms);
+    motor_run_synchronous_motion(CHASSIS_SYNC_TRIGGER_ID);
+    HAL_Delay(finish_wait_ms);
+}
+
+void chassis_turn_right(uint32_t pulse_count, uint32_t finish_wait_ms)
+{
+    motor_move_to_pulse_sync(CHASSIS_LEFT_FRONT_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, CHASSIS_DIR_LEFT_FRONT_FORWARD, g_chassis_motion_config.mode);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_RIGHT_FRONT_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, GetOppositeDirection(CHASSIS_DIR_RIGHT_FRONT_FORWARD), g_chassis_motion_config.mode);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_LEFT_REAR_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, CHASSIS_DIR_LEFT_REAR_FORWARD, g_chassis_motion_config.mode);
+    HAL_Delay(1);
+    motor_move_to_pulse_sync(CHASSIS_RIGHT_REAR_ID, pulse_count, g_chassis_motion_config.speed_rpm, g_chassis_motion_config.accel, GetOppositeDirection(CHASSIS_DIR_RIGHT_REAR_FORWARD), g_chassis_motion_config.mode);
+
+    HAL_Delay(g_chassis_motion_config.sync_delay_ms);
+    motor_run_synchronous_motion(CHASSIS_SYNC_TRIGGER_ID);
+    HAL_Delay(finish_wait_ms);
+}
+
 void chassis_run_debug_test(uint8_t test_mode, uint32_t pulse_count, uint32_t finish_wait_ms)
 {
     chassis_prepare();

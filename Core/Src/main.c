@@ -274,8 +274,16 @@ typedef struct
  *    只执行“复位 -> C区看花位”，不识别、不授粉、不走底盘，
  *    方便单独调试 C 区相机画面和机械臂看花姿态。
  */
-#define PROGRAM_MODE                    63
-
+/* Added chassis path debug modes:
+ * 65 = chassis forward 45000 pulses, then left turn 25000 pulses.
+ * 66 = chassis forward 45000 pulses, right turn 25000 pulses,
+ *      forward 65000 pulses, right turn 25000 pulses,
+ *      forward 22500 pulses.
+ * 67 = run full Area A, then run mode 66 route, then run full Area B.
+ * 68 = run Area A chassis path, then mode 66 route, then Area B chassis path only.
+ * This mode does not run vision or arm actions.
+ */
+#define PROGRAM_MODE                    67
 /* 舵机运动速度参数。 */
 #define SERVO_MOVE_SPEED                300.0f
 #define SERVO_ACCEL_TIME_MS             150
@@ -334,10 +342,11 @@ typedef struct
 #define POLLINATE_DEBUG_STAGE_WAIT_MS   1500
 #define AREA_B_MOVE_PULSE_STEP          45000U
 #define AREA_B_MOVE_FINISH_WAIT_MS      5000U
-#define AREA_B_TOUCH_PULSE_STEP         7000U
+#define AREA_B_TOUCH_CENTER_PULSE_STEP  6500U
+#define AREA_B_TOUCH_SIDE_PULSE_STEP    8000U
 #define AREA_B_TOUCH_FINISH_WAIT_MS     1000U
 #define AREA_C_FLOWER_MOVE_PULSE_STEP   8000U
-#define AREA_C_PLANT_MOVE_PULSE_STEP    20000U
+#define AREA_C_PLANT_MOVE_PULSE_STEP    25000U
 #define AREA_C_MOVE_FINISH_WAIT_MS      3000U
 #define AREA_C_VISION_TARGET_X_PIXEL    140
 #define AREA_C_VISION_X_DEADBAND_PIXEL  10
@@ -351,6 +360,10 @@ typedef struct
 #define AREA_C_VISION_X_CHASSIS_ACCEL   8U
 #define AREA_C_VISION_X_CHASSIS_MODE    0U
 #define AREA_C_VISION_X_CHASSIS_SYNC_MS 1U
+#define AREA_C_VISION_TARGET_Y_PIXEL    115
+#define AREA_C_VISION_Y_DEADBAND_PIXEL  10
+#define AREA_C_VISION_Y_SERVO4_GAIN     -0.6f
+#define AREA_C_VISION_Y_SERVO4_LIMIT    20.0f
 #define AREA_C_RESET_SERVO3_WAIT_MS     1500U
 #define AREA_C_RESET_SERVO2_WAIT_MS     2000U
 #define AREA_C_PULLBACK_SERVO2_WAIT_MS  2000U
@@ -358,6 +371,20 @@ typedef struct
 #define AREA_B_VISION_DEBUG_REVERSE_MODE 41
 #define CHASSIS_DEBUG_TEST_PULSE        4000U
 #define CHASSIS_DEBUG_TEST_WAIT_MS      1500U
+#define CHASSIS_PATH_DEBUG_FORWARD_PULSE 45000U
+#define CHASSIS_PATH_DEBUG_TURN_PULSE   25000U
+#define CHASSIS_PATH_DEBUG_FORWARD_WAIT_MS 5000U
+#define CHASSIS_PATH_DEBUG_TURN_WAIT_MS 1500U
+#define CHASSIS_MODE66_FORWARD1_PULSE   45000U
+#define CHASSIS_MODE66_TURN1_PULSE      24000U
+#define CHASSIS_MODE66_FORWARD2_PULSE   65000U
+#define CHASSIS_MODE66_TURN2_PULSE      24000U
+#define CHASSIS_MODE66_FORWARD3_PULSE   25000U
+#define CHASSIS_MODE66_FORWARD1_WAIT_MS 5000U
+#define CHASSIS_MODE66_TURN1_WAIT_MS    3000U
+#define CHASSIS_MODE66_FORWARD2_WAIT_MS 7000U
+#define CHASSIS_MODE66_TURN2_WAIT_MS    3000U
+#define CHASSIS_MODE66_FORWARD3_WAIT_MS 3000U
 
 /* 摄像头串口接收缓冲区大小。 */
 #define CAMERA_PACKET_TEXT_MAX_LEN      80
@@ -379,15 +406,15 @@ typedef struct
  * middle pose 表示该侧中花授粉姿态。
  * low pose    表示该侧低花授粉姿态。
  */
-static const ArmPose right_reset_pose = {-14.0f, 175.0f, -100.0f, -85.0f};
-static const ArmPose right_high_flower_pose = {-14.0f, 150.0f, -170.0f, -72.0f};
-static const ArmPose right_middle_flower_pose = {-14.0f, 150.0f, -186.0f, -72.0f};
-static const ArmPose right_low_flower_pose = {-14.0f, 150.0f, -193.0f, -72.0f};
+static const ArmPose right_reset_pose = {-14.0f, -185.0f, -100.0f, -85.0f};
+static const ArmPose right_high_flower_pose = {-14.0f, -210.0f, -175.0f, -72.0f};
+static const ArmPose right_middle_flower_pose = {-14.0f, -210.0f, -188.0f, -72.0f};
+static const ArmPose right_low_flower_pose = {-14.0f, 153.0f, -205.0f, -65.0f};
 
-static const ArmPose left_reset_pose = {173.0f, 175.0f, -100.0f, -85.0f};
-static const ArmPose left_high_flower_pose = {173.0f, 150.0f, -181.0f, -72.0f};
-static const ArmPose left_middle_flower_pose = {173.0f, 150.0f, -191.0f, -72.0f};
-static const ArmPose left_low_flower_pose = {173.0f, 150.0f, -201.0f, -72.0f};
+static const ArmPose left_reset_pose = {173.0f, -185.0f, -100.0f, -85.0f};
+static const ArmPose left_high_flower_pose = {173.0f, -210.0f, -175.0f, -72.0f};
+static const ArmPose left_middle_flower_pose = {173.0f, -210.0f, -188.0f, -72.0f};
+static const ArmPose left_low_flower_pose = {173.0f, 153.0f, -205.0f, -65.0f};
 
 /*
  * 原来的统一看花姿态。
@@ -407,12 +434,12 @@ static const ArmPose left_low_flower_pose = {173.0f, 150.0f, -201.0f, -72.0f};
 //static const ArmPose left_camera_middle_pose = {-100.0f, 160.0f, -160.0f, 30.0f};
 //static const ArmPose left_camera_low_pose = {-100.0f, 160.0f, -173.0f, 30.0f};
 
-static const ArmPose right_camera_high_pose = {-14.0f, 160.0f, -172.0f, -55.0f};
-static const ArmPose right_camera_middle_pose = {-14.0f, 165.0f, -184.0f, -55.0f};
-static const ArmPose right_camera_low_pose = {-14.0f, 165.0f, -195.0f, -55.0f};
-static const ArmPose left_camera_high_pose = {173.0f, 160.0f, -172.0f, -55.0f};
-static const ArmPose left_camera_middle_pose = {173.0f, 165.0f, -184.0f, -55.0f};
-static const ArmPose left_camera_low_pose = {173.0f, 165.0f, -195.0f, -55.0f};
+static const ArmPose right_camera_high_pose = {-14.0f, -200.0f, -175.0f, -55.0f};
+static const ArmPose right_camera_middle_pose = {-14.0f, -195.0f, -188.0f, -55.0f};
+static const ArmPose right_camera_low_pose = {-14.0f, -195.0f, -200.0f, -55.0f};
+static const ArmPose left_camera_high_pose = {173.0f, -200.0f, -175.0f, -55.0f};
+static const ArmPose left_camera_middle_pose = {173.0f, -195.0f, -188.0f, -55.0f};
+static const ArmPose left_camera_low_pose = {173.0f, -195.0f, -200.0f, -55.0f};
 
 
 /* 语音模块固定播报数据。 */
@@ -422,14 +449,14 @@ static const ArmPose area_b_forward_center_pollinate_pose = {-100.0f, -175.0f, -
 static const ArmPose area_b_forward_center_look_pose = {-100.0f, -175.0f, -123.0f, -40.0f};//
 static const ArmPose area_b_forward_left_look_pose = {-135.0f, -175.0f, -123.0f, -40.0f};
 static const ArmPose area_b_forward_right_look_pose = {-68.0f, -175.0f, -123.0f, -40.0f};
-static const ArmPose area_b_forward_left_pollinate_pose = {-142.0f, -175.0f, -123.0f, -50.0f};
-static const ArmPose area_b_forward_right_pollinate_pose = {-58.0f, -175.0f, -123.0f, -50.0f};
+static const ArmPose area_b_forward_left_pollinate_pose = {-147.0f, -175.0f, -123.0f, -50.0f};
+static const ArmPose area_b_forward_right_pollinate_pose = {-53.0f, -175.0f, -123.0f, -50.0f};
 static const ArmPose area_b_reverse_center_pollinate_pose = {-278.0f, -175.0f, -123.0f, -50.0f};
 static const ArmPose area_b_reverse_center_look_pose = {-278.0f, -175.0f, -123.0f, -40.0f};
 static const ArmPose area_b_reverse_left_look_pose = {-306.0f, -175.0f, -123.0f, -40.0f};
 static const ArmPose area_b_reverse_right_look_pose = {-250.0f, -175.0f, -123.0f, -40.0f};
-static const ArmPose area_b_reverse_left_pollinate_pose = {-306.0f, -175.0f, -123.0f, -50.0f};
-static const ArmPose area_b_reverse_right_pollinate_pose = {-238.0f, -175.0f, -123.0f, -50.0f};
+static const ArmPose area_b_reverse_left_pollinate_pose = {-310.0f, -175.0f, -123.0f, -50.0f};
+static const ArmPose area_b_reverse_right_pollinate_pose = {-233.0f, -175.0f, -123.0f, -50.0f};
 static const ArmPose area_b_travel_pose = {-100.0f, -139.0f, 143.0f, -31.0f};
 static const uint8_t area_b_forward_gender_order[3] = {FLOWER_MALE, FLOWER_MALE, FLOWER_FEMALE};
 static const uint8_t area_b_reverse_gender_order[3] = {FLOWER_MALE, FLOWER_FEMALE, FLOWER_MALE};
@@ -441,7 +468,7 @@ static const uint8_t area_c_gender_order[9] =
 };
 static const ArmPose area_c_reset_pose ={-15.0f, -184.0f, -93.0f, -105.0f};
 static const ArmPose area_c_look_pose ={-15.0f, -140.0f, -40.0f, -140.0f};
-static const ArmPose area_c_pollinate_pose = {-15.0f, -93.0f, -94.0f, -191.0f};
+static const ArmPose area_c_pollinate_pose = {-15.0f, -100.0f, -94.0f, -191.0f};
 static const ArmPose area_c_pullback_pose = {-15.0f, -184.0f, -235.0f, -105.0f};
 
 /*
@@ -590,6 +617,7 @@ static void MoveCarToFirstPlant(void);
 static void MoveCarToNextGroup(void);
 static ArmPose BuildCompensatedPollinatePose(PlantSide plant_side, FlowerLevel flower_level, const VisionDebugInfo *debug_info);
 static ArmPose BuildAreaBCompensatedPollinatePose(const ArmPose *base_pose, const VisionDebugInfo *debug_info, uint8_t reverse_touch_direction);
+static ArmPose BuildAreaCCompensatedPollinatePose(const ArmPose *base_pose, const VisionDebugInfo *debug_info);
 static FlowerGenderDecision DecideFlowerGenderWithVisionAreaB(uint8_t fallback_gender, VisionDebugInfo *debug_info);
 static void RunAreaBVisionDebug(uint8_t reverse_side);
 static void PollinateOneFlower(PlantSide plant_side, FlowerLevel flower_level, uint8_t fallback_gender);
@@ -601,12 +629,17 @@ static void RunAreaBFixedPollination(void);
 static void RunAreaBThreePlantFixedPollination(void);
 static void MoveArmToAreaCPullbackPose(void);
 static void MoveArmToAreaCResetPose(void);
+static void MoveArmToAreaCResetPoseFromLookPose(void);
 static void CorrectXBeforeAreaCLookPose(void);
 static void RunAreaCFixedPollination(void);
 static void RunAreaCSingleFlowerDebug(void);
 static void RunAreaCLookPoseDebug(void);
 static void RunAreaATravelTest(void);
 static void RunChassisStepDebugTest(uint8_t move_forward);
+static void RunChassisForwardThenLeftTurnTest(void);
+static void RunChassisRouteDebugMode66(void);
+static void RunAreaAThenMode66ThenAreaB(void);
+static void RunAreaAThenMode66ThenAreaBChassisOnly(void);
 static void RunServo2SingleTest(void);
 static void RunServo3SingleTest(void);
 static void RunServo3Mode12PathTest(void);
@@ -1312,6 +1345,57 @@ static ArmPose BuildAreaBCompensatedPollinatePose(const ArmPose *base_pose, cons
                                 -AREA_B_VISION_X_COMP_LIMIT,
                                 AREA_B_VISION_X_COMP_LIMIT);
   pose.angle1 += comp_angle1;
+  return pose;
+}
+
+static ArmPose BuildAreaCCompensatedPollinatePose(const ArmPose *base_pose, const VisionDebugInfo *debug_info)
+{
+  ArmPose pose;
+  int target_y;
+  int y_error;
+  float comp_angle4;
+
+  pose = *base_pose;
+
+  g_pollinate_target_y = -1;
+  g_pollinate_y_error = 0;
+  g_pollinate_comp_angle2 = 0.0f;
+  g_pollinate_comp_angle3 = 0.0f;
+  g_pollinate_final_angle2 = pose.angle2;
+  g_pollinate_final_angle3 = pose.angle3;
+
+  if (debug_info == NULL)
+  {
+    return pose;
+  }
+
+  if (debug_info->female_valid != 0U)
+  {
+    target_y = debug_info->female_y;
+  }
+  else if (debug_info->male_valid != 0U)
+  {
+    target_y = debug_info->male_y;
+  }
+  else
+  {
+    return pose;
+  }
+
+  y_error = target_y - AREA_C_VISION_TARGET_Y_PIXEL;
+  g_pollinate_target_y = target_y;
+  g_pollinate_y_error = y_error;
+
+  if (GetAbsoluteInt(y_error) <= AREA_C_VISION_Y_DEADBAND_PIXEL)
+  {
+    return pose;
+  }
+
+  comp_angle4 = (float)y_error * AREA_C_VISION_Y_SERVO4_GAIN;
+  comp_angle4 = ClampFloatValue(comp_angle4,
+                                -AREA_C_VISION_Y_SERVO4_LIMIT,
+                                AREA_C_VISION_Y_SERVO4_LIMIT);
+  pose.angle4 += comp_angle4;
   return pose;
 }
 
@@ -2151,7 +2235,22 @@ static void PollinateOneFlower(PlantSide plant_side, FlowerLevel flower_level, u
   {
     pollinate_pose = BuildCompensatedPollinatePose(plant_side, flower_level, &debug_info);
     PlayVoiceMessage(voice_female_data, (uint16_t)sizeof(voice_female_data));
-    MoveArmToPollinatePose(&pollinate_pose, FLOWER_TOUCH_WAIT_MS);
+    if (flower_level == LOW_FLOWER)
+    {
+      ArmPose touch_pose;
+
+      MoveArmToPollinatePose(&pollinate_pose, 1000U);
+
+      touch_pose = pollinate_pose;
+      touch_pose.angle4 = -80.0f;
+      MoveArmToPollinatePose(&touch_pose, 500U);
+
+      MoveArmToPollinatePose(&pollinate_pose, 0U);
+    }
+    else
+    {
+      MoveArmToPollinatePose(&pollinate_pose, FLOWER_TOUCH_WAIT_MS);
+    }
   }
   else
   {
@@ -2216,6 +2315,17 @@ static void PollinateFixedFlower(const ArmPose *look_pose, const ArmPose *pollin
   VisionDebugInfo debug_info;
   FlowerGenderDecision decision;
   ArmPose compensated_pose;
+  uint32_t touch_pulse;
+
+  if (pollinate_pose == &area_b_forward_center_pollinate_pose ||
+      pollinate_pose == &area_b_reverse_center_pollinate_pose)
+  {
+    touch_pulse = AREA_B_TOUCH_CENTER_PULSE_STEP;
+  }
+  else
+  {
+    touch_pulse = AREA_B_TOUCH_SIDE_PULSE_STEP;
+  }
 
   MoveArmToPose(look_pose, FLOWER_LOOK_WAIT_MS);
   decision = DecideFlowerGenderWithVisionAreaB(flower_gender, &debug_info);
@@ -2228,13 +2338,13 @@ static void PollinateFixedFlower(const ArmPose *look_pose, const ArmPose *pollin
     MoveArmToPollinatePose(&compensated_pose, ARM_RESET_WAIT_MS);
     if (reverse_touch_direction == 0U)
     {
-      chassis_move_forward(AREA_B_TOUCH_PULSE_STEP, AREA_B_TOUCH_FINISH_WAIT_MS);
-      chassis_move_backward(AREA_B_TOUCH_PULSE_STEP, AREA_B_TOUCH_FINISH_WAIT_MS);
+      chassis_move_forward(touch_pulse, AREA_B_TOUCH_FINISH_WAIT_MS);
+      chassis_move_backward(touch_pulse, AREA_B_TOUCH_FINISH_WAIT_MS);
     }
     else
     {
-      chassis_move_backward(AREA_B_TOUCH_PULSE_STEP, AREA_B_TOUCH_FINISH_WAIT_MS);
-      chassis_move_forward(AREA_B_TOUCH_PULSE_STEP, AREA_B_TOUCH_FINISH_WAIT_MS);
+      chassis_move_backward(touch_pulse, AREA_B_TOUCH_FINISH_WAIT_MS);
+      chassis_move_forward(touch_pulse, AREA_B_TOUCH_FINISH_WAIT_MS);
     }
     DelayWithBackground(FLOWER_TOUCH_WAIT_MS);
   }
@@ -2392,9 +2502,17 @@ static void RunAreaBThreePlantFixedPollination(void)
 
 static void MoveArmToAreaCResetPose(void)
 {
+  MoveArmToPose(&area_c_reset_pose, ARM_RESET_WAIT_MS);
+}
+
+static void MoveArmToAreaCResetPoseFromLookPose(void)
+{
   float servo2_target;
   float servo3_target;
   float servo4_target;
+  uint8_t servo3_needed;
+  uint8_t servo4_needed;
+  uint8_t servo2_needed;
 
   if ((arm_pose_initialized == 0U) || (IsFloatDifferent(current_servo1_angle, area_c_reset_pose.angle1, ARM_ANGLE_COMPARE_EPSILON) != 0U))
   {
@@ -2403,28 +2521,78 @@ static void MoveArmToAreaCResetPose(void)
     current_servo1_angle = area_c_reset_pose.angle1;
   }
 
-  if (IsFloatDifferent(current_servo3_angle, area_c_reset_pose.angle3, ARM_ANGLE_COMPARE_EPSILON) != 0U)
+  servo3_needed = IsFloatDifferent(current_servo3_angle, area_c_reset_pose.angle3, ARM_ANGLE_COMPARE_EPSILON);
+  servo4_needed = IsFloatDifferent(current_servo4_angle, area_c_reset_pose.angle4, ARM_ANGLE_COMPARE_EPSILON);
+  servo2_needed = IsFloatDifferent(current_servo2_angle, area_c_reset_pose.angle2, ARM_ANGLE_COMPARE_EPSILON);
+
+  if (servo3_needed != 0U)
   {
     servo3_target = NormalizeServoTargetNearCurrent(current_servo3_angle, area_c_reset_pose.angle3);
     FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 3, servo3_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
-    DelayWithBackground(AREA_C_RESET_SERVO3_WAIT_MS);
+
+    if (servo4_needed != 0U)
+    {
+      DelayWithBackground(AREA_C_RESET_SERVO3_WAIT_MS / 2U);
+      servo4_target = NormalizeServoTargetNearCurrent(current_servo4_angle, area_c_reset_pose.angle4);
+      FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 4, servo4_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
+
+      if (servo2_needed != 0U)
+      {
+        DelayWithBackground(SERVO4_CHANGE_WAIT_MS / 2U);
+        servo2_target = NormalizeServoTargetNearCurrent(current_servo2_angle, area_c_reset_pose.angle2);
+        FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 2, servo2_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
+      }
+      else
+      {
+        DelayWithBackground(SERVO4_CHANGE_WAIT_MS / 2U);
+      }
+    }
+    else if (servo2_needed != 0U)
+    {
+      DelayWithBackground(AREA_C_RESET_SERVO3_WAIT_MS);
+      servo2_target = NormalizeServoTargetNearCurrent(current_servo2_angle, area_c_reset_pose.angle2);
+      FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 2, servo2_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
+    }
+    else
+    {
+      DelayWithBackground(AREA_C_RESET_SERVO3_WAIT_MS);
+    }
+
     current_servo3_angle = servo3_target;
   }
 
-  if (IsFloatDifferent(current_servo2_angle, area_c_reset_pose.angle2, ARM_ANGLE_COMPARE_EPSILON) != 0U)
-  {
-    servo2_target = NormalizeServoTargetNearCurrent(current_servo2_angle, area_c_reset_pose.angle2);
-    FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 2, servo2_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
-    DelayWithBackground(AREA_C_RESET_SERVO2_WAIT_MS);
-    current_servo2_angle = servo2_target;
-  }
-
-  if (IsFloatDifferent(current_servo4_angle, area_c_reset_pose.angle4, ARM_ANGLE_COMPARE_EPSILON) != 0U)
+  if ((servo3_needed == 0U) && (servo4_needed != 0U))
   {
     servo4_target = NormalizeServoTargetNearCurrent(current_servo4_angle, area_c_reset_pose.angle4);
     FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 4, servo4_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
+
+    if (servo2_needed != 0U)
+    {
+      DelayWithBackground(SERVO4_CHANGE_WAIT_MS / 2U);
+      servo2_target = NormalizeServoTargetNearCurrent(current_servo2_angle, area_c_reset_pose.angle2);
+      FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 2, servo2_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
+    }
+
+    current_servo4_angle = servo4_target;
+  }
+
+  if ((servo3_needed == 0U) && (servo4_needed == 0U) && (servo2_needed != 0U))
+  {
+    servo2_target = NormalizeServoTargetNearCurrent(current_servo2_angle, area_c_reset_pose.angle2);
+    FSUS_SetServoAngleMTurnByVelocity(&FSUS_usart1, 2, servo2_target, SERVO_MOVE_SPEED, SERVO_ACCEL_TIME_MS, SERVO_DECEL_TIME_MS, 0);
+    current_servo2_angle = servo2_target;
+  }
+
+  if (servo4_needed != 0U)
+  {
     DelayWithBackground(SERVO4_CHANGE_WAIT_MS);
     current_servo4_angle = servo4_target;
+  }
+
+  if (servo2_needed != 0U)
+  {
+    DelayWithBackground(AREA_C_RESET_SERVO2_WAIT_MS);
+    current_servo2_angle = servo2_target;
   }
 
   DelayWithBackground(ARM_RESET_WAIT_MS);
@@ -2557,6 +2725,7 @@ static void RunAreaCFixedPollination(void)
   uint32_t move_pulse;
   VisionDebugInfo debug_info;
   FlowerGenderDecision decision;
+  ArmPose pollinate_pose;
   ChassisMotionConfig chassis_motion_config;
 
   g_vision_parse_mode = VISION_PARSE_MODE_AREA_B;
@@ -2586,15 +2755,16 @@ static void RunAreaCFixedPollination(void)
       {
         CorrectXBeforeAreaCLookPose();
       }
+      pollinate_pose = BuildAreaCCompensatedPollinatePose(&area_c_pollinate_pose, &debug_info);
       PlayVoiceMessage(voice_female_data, (uint16_t)sizeof(voice_female_data));
-      MoveArmToPollinatePose(&area_c_pollinate_pose, FLOWER_TOUCH_WAIT_MS);
+      MoveArmToPollinatePose(&pollinate_pose, FLOWER_TOUCH_WAIT_MS);
       MoveArmToAreaCPullbackPose();
       MoveArmToAreaCResetPose();
     }
     else
     {
       PlayVoiceMessage(voice_male_data, (uint16_t)sizeof(voice_male_data));
-      MoveArmToAreaCResetPose();
+      MoveArmToAreaCResetPoseFromLookPose();
     }
 
     if (((flower_index + 1U) % 3U) == 0U)
@@ -2614,6 +2784,7 @@ static void RunAreaCSingleFlowerDebug(void)
 {
   VisionDebugInfo debug_info;
   FlowerGenderDecision decision;
+  ArmPose pollinate_pose;
   ChassisMotionConfig chassis_motion_config;
 
   g_vision_parse_mode = VISION_PARSE_MODE_AREA_B;
@@ -2631,15 +2802,16 @@ static void RunAreaCSingleFlowerDebug(void)
 
   if (decision.gender == FLOWER_FEMALE)
   {
+    pollinate_pose = BuildAreaCCompensatedPollinatePose(&area_c_pollinate_pose, &debug_info);
     PlayVoiceMessage(voice_female_data, (uint16_t)sizeof(voice_female_data));
-    MoveArmToPollinatePose(&area_c_pollinate_pose, FLOWER_TOUCH_WAIT_MS);
+    MoveArmToPollinatePose(&pollinate_pose, FLOWER_TOUCH_WAIT_MS);
     MoveArmToAreaCPullbackPose();
     MoveArmToAreaCResetPose();
   }
   else
   {
     PlayVoiceMessage(voice_male_data, (uint16_t)sizeof(voice_male_data));
-    MoveArmToAreaCResetPose();
+    MoveArmToAreaCResetPoseFromLookPose();
   }
 }
 
@@ -2704,6 +2876,84 @@ static void RunChassisStepDebugTest(uint8_t move_forward)
   else
   {
     chassis_move_backward(CHASSIS_DEBUG_TEST_PULSE, CHASSIS_DEBUG_TEST_WAIT_MS);
+  }
+}
+
+static void RunChassisForwardThenLeftTurnTest(void)
+{
+  ChassisMotionConfig chassis_motion_config;
+
+  chassis_motion_config.speed_rpm = VISION_X_P_CHASSIS_SPEED_RPM;
+  chassis_motion_config.accel = VISION_X_P_CHASSIS_ACCEL;
+  chassis_motion_config.mode = VISION_X_P_CHASSIS_MODE;
+  chassis_motion_config.sync_delay_ms = VISION_X_P_CHASSIS_SYNC_MS;
+  chassis_set_motion_config(&chassis_motion_config);
+  chassis_prepare();
+
+  /* Path debug: forward first, then in-place left turn. */
+  chassis_move_forward(CHASSIS_PATH_DEBUG_FORWARD_PULSE, CHASSIS_PATH_DEBUG_FORWARD_WAIT_MS);
+  chassis_turn_left(CHASSIS_PATH_DEBUG_TURN_PULSE, CHASSIS_PATH_DEBUG_TURN_WAIT_MS);
+}
+
+static void RunChassisRouteDebugMode66(void)
+{
+  ChassisMotionConfig chassis_motion_config;
+
+  chassis_motion_config.speed_rpm = VISION_X_P_CHASSIS_SPEED_RPM;
+  chassis_motion_config.accel = VISION_X_P_CHASSIS_ACCEL;
+  chassis_motion_config.mode = VISION_X_P_CHASSIS_MODE;
+  chassis_motion_config.sync_delay_ms = VISION_X_P_CHASSIS_SYNC_MS;
+  chassis_set_motion_config(&chassis_motion_config);
+  chassis_prepare();
+
+  chassis_move_forward(CHASSIS_MODE66_FORWARD1_PULSE, CHASSIS_MODE66_FORWARD1_WAIT_MS);
+  chassis_turn_right(CHASSIS_MODE66_TURN1_PULSE, CHASSIS_MODE66_TURN1_WAIT_MS);
+  chassis_move_forward(CHASSIS_MODE66_FORWARD2_PULSE, CHASSIS_MODE66_FORWARD2_WAIT_MS);
+  chassis_turn_right(CHASSIS_MODE66_TURN2_PULSE, CHASSIS_MODE66_TURN2_WAIT_MS);
+  chassis_move_forward(CHASSIS_MODE66_FORWARD3_PULSE, CHASSIS_MODE66_FORWARD3_WAIT_MS);
+}
+
+static void RunAreaAThenMode66ThenAreaB(void)
+{
+  RunAreaAPollination();
+  RunChassisRouteDebugMode66();
+  RunAreaBThreePlantFixedPollination();
+}
+
+static void RunAreaAThenMode66ThenAreaBChassisOnly(void)
+{
+  uint8_t group_index;
+  uint8_t plant_index;
+  ChassisMotionConfig chassis_motion_config;
+
+  chassis_motion_config.speed_rpm = area_a_car_config.speed_rpm;
+  chassis_motion_config.accel = area_a_car_config.accel;
+  chassis_motion_config.mode = area_a_car_config.mode;
+  chassis_motion_config.sync_delay_ms = area_a_car_config.sync_delay_ms;
+  chassis_set_motion_config(&chassis_motion_config);
+  chassis_prepare();
+
+  MoveCarToFirstPlant();
+  for (group_index = 0U; group_index < AREA_A_GROUP_COUNT; group_index++)
+  {
+    if (group_index < (AREA_A_GROUP_COUNT - 1U))
+    {
+      MoveCarToNextGroup();
+    }
+  }
+
+  RunChassisRouteDebugMode66();
+
+  chassis_motion_config.speed_rpm = area_a_car_config.speed_rpm;
+  chassis_motion_config.accel = area_a_car_config.accel;
+  chassis_motion_config.mode = area_a_car_config.mode;
+  chassis_motion_config.sync_delay_ms = area_a_car_config.sync_delay_ms;
+  chassis_set_motion_config(&chassis_motion_config);
+  chassis_prepare();
+
+  for (plant_index = 0U; plant_index < 3U; plant_index++)
+  {
+    chassis_move_forward(AREA_B_MOVE_PULSE_STEP, AREA_B_MOVE_FINISH_WAIT_MS);
   }
 }
 
@@ -3216,6 +3466,7 @@ static void RunProgramByMode(void)
   {
     VisionDebugInfo debug_info;
     ArmPose pollinate_pose;
+    ArmPose touch_pose;
 
     g_vision_parse_mode = VISION_PARSE_MODE_AREA_A;
     pollinate_debug_stream_state.enabled = 0U;
@@ -3229,7 +3480,11 @@ static void RunProgramByMode(void)
     UpdateVisionDebugGlobals(&debug_info);
 
     DelayWithBackground(POLLINATE_DEBUG_STAGE_WAIT_MS);
-    MoveArmToPollinatePose(&pollinate_pose, POLLINATE_DEBUG_TOUCH_WAIT_MS);
+    MoveArmToPollinatePose(&pollinate_pose, 1000U);
+    touch_pose = pollinate_pose;
+    touch_pose.angle4 = -80.0f;
+    MoveArmToPollinatePose(&touch_pose, 500U);
+    MoveArmToPollinatePose(&pollinate_pose, 0U);
     DelayWithBackground(POLLINATE_DEBUG_STAGE_WAIT_MS);
     MoveArmToPose(&right_reset_pose, POLLINATE_DEBUG_RETURN_WAIT_MS);
     return;
@@ -3282,6 +3537,46 @@ static void RunProgramByMode(void)
   if (PROGRAM_MODE == 56)
   {
     RunChassisStepDebugTest(0U);
+    return;
+  }
+
+  if (PROGRAM_MODE == 65)
+  {
+    /* Chassis path debug mode: forward 45000 pulses, then left turn 25000 pulses. */
+    RunChassisForwardThenLeftTurnTest();
+    return;
+  }
+
+  if (PROGRAM_MODE == 66)
+  {
+    /* Chassis route debug mode:
+     * forward 45000 -> right turn 25000 ->
+     * forward 65000 -> right turn 25000 ->
+     * forward 22500.
+     */
+    RunChassisRouteDebugMode66();
+    return;
+  }
+
+  if (PROGRAM_MODE == 67)
+  {
+    /* Full chained flow:
+     * Area A full pollination ->
+     * mode 66 chassis route ->
+     * Area B three-plant full pollination.
+     */
+    RunAreaAThenMode66ThenAreaB();
+    return;
+  }
+
+  if (PROGRAM_MODE == 68)
+  {
+    /* Chassis-only chained flow:
+     * Area A chassis path ->
+     * mode 66 chassis route ->
+     * Area B chassis path only.
+     */
+    RunAreaAThenMode66ThenAreaBChassisOnly();
     return;
   }
 

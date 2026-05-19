@@ -26,6 +26,8 @@ void chassis_set_motion_config(const ChassisMotionConfig *config);
 void chassis_prepare(void);
 void chassis_move_forward(uint32_t pulse_count, uint32_t finish_wait_ms);
 void chassis_move_backward(uint32_t pulse_count, uint32_t finish_wait_ms);
+void chassis_turn_left(uint32_t pulse_count, uint32_t finish_wait_ms);
+void chassis_turn_right(uint32_t pulse_count, uint32_t finish_wait_ms);
 void chassis_run_debug_test(uint8_t test_mode, uint32_t pulse_count, uint32_t finish_wait_ms);
 
 #endif
